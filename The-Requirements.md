@@ -10,8 +10,8 @@ Numbers start with 4 digits with the section number at the 4th digit. Requiremen
 E.g. the first section will be "1000" with the first requirement being "1001". The second section is then "2000" with the first requirement in this section beeing "2001" and so on.) </div>
 
 Requirement ID | Description | Status
--- | -- | --
-**OSSI-0000** | **General Requirements** | O
+--- | --- | ---
+**OSSI-0000** | **General Requirements** |
 OSSI-0001 | The design of the inverter should aim to use standardized parts or parts where a second source is available or parts that can be easily manufactured locally to ensure a wide distribution of the design. | O
  | | 
 **OSSI-1000** | **Licensing** |
