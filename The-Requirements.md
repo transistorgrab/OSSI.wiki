@@ -15,7 +15,7 @@ Requirement ID | Description | Status
 OSSI-0001 | The design of the inverter should aim to use standardized parts or parts where a second source is available or parts that can be easily manufactured locally to ensure a wide distribution of the design. |
  | | 
 **OSSI-1000** | **Licensing** |
-OSSI-1001    | The Open Source Solar Inverter will be implemented using preferably Open Source [Tools]. |
+OSSI-1001    | The Open Source Solar Inverter will be implemented using preferably Open Source [[Tools]]. |
 OSSI-1002    | The software components will be licensed under the MIT license|
 OSSI-1003    | The hardware / electronics / electrical components will be licensed under the "[CC BY SA](https://creativecommons.org/licenses/by-sa/3.0/legalcode)" license or if required under an Open Source Hardware license |
 OSSI-1004 | Documentation or art material will be licensed under "[CC BY SA](https://creativecommons.org/licenses/by-sa/3.0/legalcode)" |
