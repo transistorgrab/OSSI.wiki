@@ -11,9 +11,9 @@ E.g. the first section will be "1000" with the first requirement being "1001". T
 
 Requirement ID | Description | Status
 -- | -- | --
-**OSSI-0000** | **General Requirements** |
-OSSI-0001 | The design of the inverter should aim to use standardized parts or parts where a second source is available or parts that can be easily manufactured locally to ensure a wide distribution of the design. |
- | |
+**OSSI-0000** | **General Requirements** | O
+OSSI-0001 | The design of the inverter should aim to use standardized parts or parts where a second source is available or parts that can be easily manufactured locally to ensure a wide distribution of the design. | O
+ | | 
 **OSSI-1000** | **Licensing** |
 OSSI-1001    | The Open Source Solar Inverter will be implemented using preferably Open Source [Tools]. |
 OSSI-1002    | The software components will be licensed under the MIT license|
