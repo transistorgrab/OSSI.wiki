@@ -1,0 +1,211 @@
+The requirements for the electronics and electrical designs are to be found here: [[Hardware Requirements]].
+For the implementation of the schematics and PCB layout there are several [[Design Rules]] to be followed.
+
+For a first implementation it may be useful to focus on a "micro inverter", meaning an inverter that is only supplied by a single solar panel with a maximum output power of 300 W.
+
+Even for this smaller device all the necessary building blocks for a bigger device are needed. 
+So in a further development step "only" the power electronics and control software parameters need to be modified. 
+
+Table of contents:
+
+[TOC]
+
+# Controller design
+
+The design will be based on a Freescale MKV30F64 (MKV30F64VLH10) controller.
+The decision matrix for the chosen controller is documented here: [[Controller Decision Matrix]].
+
+The actual pin assignment of the controller is documented in the [[Pin Assignment List]].
+
+Main features of the chosen controller:
+
+- ARM Cortex-M4
+- FPU
+- 100 MHz core clock
+- 64 KiB program flash
+- 16 KiB RAM
+- 2 ADC
+- integrated reference voltage source
+- 6 channel PWM
+- 64 pin LQFP package
+
+## Inputs and Outputs
+
+- Analog inputs(8):
+    - DC input voltage
+    - DC input current
+    - DC link voltage (boosted voltage before inverter circuit)
+    - internal AC voltage
+    - AC voltage between AC relays
+    - AC voltage at output terminal
+    - AC current
+    - optional: analog temperature measurement
+- Digital outputs(9):
+    - booster control (PWM)
+    - inverter control (4 PWM)
+    - AC relay control (2 (optional PWM capable))
+    - green LED control
+    - red LED control
+- Interfaces:
+    - UART
+    - optional: I2C (digital temperature sensor)
+    - programming interface (e.g. JTAG)
+
+## Reference Voltage
+
+The chosen controller features an internal voltage reference of 1.2 V with 0.25% initial accuracy at room temperature and a maximum temperature dependency over the whole temperature range of 15 mV. This equals to about 90 ppm. These values are not highest quality so it may be necessary to use an external voltage reference. Also all external analog signals then must be scaled to a maximum of 1.2 V which reduces the signal to noise ratio.
+
+It may be possible to use the internal reference but an external reference must be provided even if only for optional use during the qualification phase of the inverter.
+
+An external reference voltage for the ADC will be set to 2.5 V. There are more devices available delivering this voltage and therefore cheaper devices available than devices that generate other reference voltages.
+A tolerance over temperature of 30 ppm/°C is acceptable (this will cause a maximum difference of 4.5 mV at +85°C). The initial tolerance should be better than 0.2% (the error will then be maximum 5 mV@+25°C).
+Usable parts with this requirement and a reasonable price are available i.e. from TI LM4030 or Intersil ISL21070.
+(If lower requirements are acceptable for the application there are even cheaper parts available.)
+
+# Analog Inputs
+
+The analog inputs for the DC and AC voltage measurement need to be designed in a safe way for the applied high voltages.
+
+Amplifiers for the analog signals will be devices that support rail-to-rail operation to avoid the need for a symmetric power supply (negative supply voltage).
+
+The chosen controller supports automatic compare of ADC values so it may be possible to have a fast response to values out of limit without the need for external comparator circuits for several sources (e.g. DC link voltage or DC/AC current).
+
+Also the ADC supports averaging which may be used for oversampling of slower signals and better immunity against noise caused by the inverter operation.
+
+All analog input signals must be scaled for the used reference voltage. If the internal reference is used the maximum voltage is 1.195 V. For an external reference the voltage is defined as 2.5 V.
+
+## DC Input Voltage Measurement
+
+The DC input must be designed for input voltages up to 600 V.
+Resistors in MELF or Mini-MELF packages provide a safe fail mode (they fail to "open circuit"). There are Mini-MELF resistors from Vishay that are rated for 200 V operating voltage (MELF (0207) are rated for 350 V).
+For a safe design at least 3 resistors must be connected in series. To be safe against soldering errors (short over one device) one additional resistor should be applied in series.
+This means the voltage divider for the DC input voltage will be designed with 4 resistors with Mini-Melf (0204) package in the high voltage path and one or two resistors (depending on the needed value) connected to ground.
+
+For internal reference the scaling is 600 V:1.195 V → 502.1:1
+For external reference the scaling is 600 V:2.5 V   → 240:1
+
+This scaling is be done by high resistance values and therefore an impedance converter is necessary to drive the ADC.
+
+To keep the losses on the voltage divider low (<100 mW @ 600 V) the total resistance is calculated with P = U²/R ⇒ R = U²/P = (600 V)²/0,1 W = 3.6 M&Omega;.
+
+All resistors will need at least 1% accuracy.
+
+The voltage divider with 4 resistors in series for the <b>high side</b> will then have 4 M&Omega; (<b>4 × 1 M&Omega;</b>).
+
+To achieve the scaling for the <b>internal reference the low side</b> value of the divider calculates to 7.97 k&Omega;. The nearest value from E96 is <b>7.87 k&Omega;</b> which then leads to a scale of 508.3:1 or 600 V : 1.178 V. This ensures that for 600 V the resolution is sufficient.
+
+To achieve the scaling for the <b>external reference the low side value</b> of the divider calculates to 16.67 k&Omega;. The nearest value from E96 is <b>16.5 k&Omega;</b> which then leads to a scale of 242.4:1 or 600V : 2.465 V. This ensures that for 600 V the resolution is sufficient.
+
+## DC Link Voltage Measurement
+
+The DC link voltage measurement faces the same maximum voltages so the measurement curcuit will be 1:1 identical to the DC Input Voltage Measurement (same parts and scaling).
+
+
+## AC Voltage Measurements
+
+The design of the AC voltage measurements follows the design of the DC voltage measurement. All voltage dividers will be designed with 4 resistors in the high side and 1 resistor in the low side.
+The amplifier for the measurements will have an offset of half of the used reference voltage so that negative and positive voltages can be measured.
+The maximum voltage for these measurements will be 400 V (peak voltage).
+
+
+# Power Supply
+
+Requirement [OSSI-3002][1] defines that the inverter will not be tied to a utility grid. Therefore the sole supply for the inverter and all the electronics is the DC source.
+
+The requirement [OSSI-2002][1] defines that modules starting with 100 W should be usable with the inverter. Therefore the supply for the inverter electronics/power electronics must be able to start with a DC input voltage of about 15 V. (research showed that modules with such low output power have a Vmpp of about 18 V)
+
+The requirement [OSSI-2003][1] defines a maximum DC input voltage of about 600 V.
+
+That would require the power supply to run over a input voltage range of 1:40.
+
+For a maximum output voltage of 240 VAC a DC link voltage of at least 340 VDC is required. For 15 VDC input voltage the boost converter must push this voltage to a voltage about 23 times higher. A good average for the worst case efficiency factor η of a boost converter is assumed at about 80%.
+Therefore after the boost stage the available power left is 80W. The electronics and power electronics will probably need about 5W. Then 75W are left. If the inverter bridge has an efficiency of 96% or better then only approximately 72W are available at the AC output. This may be enough to supply low power devices like radio or battery chargers.
+*It stands to discussion if the requirement of 15V lowest DC input voltage is achievable with a reasonable design effort.* (os-si-man, 2015-03-22)
+
+## Rail voltage supply
+
+To limit the need for regulators capable of high input voltages the DC input voltage of the inverter will be regulated to a rail voltage of 15 V because the required startup voltage of the inverter is defined at 15 V. Also IGBT gates are commonly driven with 15 V so this voltage will be directly used for this purpose too.
+An under-voltage lockout that disables all dependent circuitry will be generated at 13 V.
+All connected circuitry must be able to operate safely within this voltage range.
+
+ST produces the [VIPer16 device](http://www.st.com/web/catalog/sense_power/FM142/CL1454/SC432/SS1635/PF219981) that may be able to provide the needed power.
+
+Before a decision for a specific part is possible the necessary power needs to be estimated.
+
+Main power drains:
+- AC bridge (?? W)
+- AC relays (1 W)
+- DC booster stage (?? W)
+- main controller with analog input circuitry (?? W)
+
+## Electronics supply
+
+**Required voltages:**
+
+- Analog circuits and digital drivers: t.b.d. V
+- Controller circuit: 3.3 V
+- External interface ciruitry: t.b.d. V
+
+## 3.3 V supply
+
+The main controller requires a single supply voltage of 3.3 V. For the main controller this voltage can be as low as 1.71 V and as high as 3.6 V. The JTAG requirements of the controller limit the lowest voltage to 2.7 V.
+
+The main controller datasheet states a maximum current consumption of less than 25 mA.
+
+For a linear power supply this would mean a power dissipation of about (15 - 3.3)V * 25 mA= 11.7 V * 25 mA = 292,5 mW. The efficiency would be (3.3 V)/(15 V)= 22%.
+The efficiency is really low. But the losses are also small so a linear power supply would be the preferred choice because of the low cost of it and the robustness and the low risk of EMI emissions.
+
+A step down converter would be much more complex, more expensive and yield more risk of EMI emissions.
+
+# DC Stage
+
+## DC EMI Filter
+
+The DC EMI filter has the job to prevent any frequency generated by the inverter to be emitted through the DC connection.
+It also must protect the inverter from dangerous voltages which may occur during thunderstorms when a lightning strikes nearby.
+
+## DC Booster
+
+The DC Booster has the job to generate a high enough (link) voltage in the intermediate circuit for a sufficient AC output voltage.
+It needs to operate from 15 VDC input voltage to about 350 VDC and must not be damaged by voltages up to 600 VDC.
+
+## Link Voltage Buffer
+
+The link voltage buffer has the job to hold enough energy for the AC inverter to work with the rated output current at the rated AC voltage (depending on the available DC power).
+
+
+# AC Stage
+
+## Inverter Bridge
+
+The inverter bridge generates the AC voltage with the rated AC current. It should provide a signal that shows if the maximum current is reached so that the main controller can react accordingly.
+
+The inverter bridge will be designed with IGBT devices because this is the current state of the art. It will be realized with discrete devices not with modules because modules have a high price tag and there are only few modules available.
+
+The IGBT will have a voltage rating of 600 V and a minimum current rating of 10 A.
+
+The supply for the high-side switches can be realized with bootstrapping or it can be done with an isolated power supply. It needs to be evaluated which is the best suited approach for this design.
+
+## AC Relays
+
+The AC relays provide a safe disconnection from the connected grid. They must be able to carry the rated current at the highest inverter temperature.
+
+There are several relays for a good price available that can carry up to 10 A AC and need a control voltage of 12 V (i.e. TE and Omron are possible suppliers). However those relays are only single pole. For a safe disconnection of the inverter circuit from the AC output 4 of those relays are necessary. Relays with two poles are rare and very expensive.
+
+Each of those relays needs up to 400 mW to close. However this power is only needed during the closing phase. To stay closed the relays afford a lower voltage (about 75%) and therefore the power needed is also smaller.
+
+Because there is only the ohmic resistance effective Ohms Law applies:
+P = U²/R
+
+Since the resistance does not change the relative power can the be calculated by
+dP = (dU)² and therefore dP = (75%)² = 56.25%.
+
+So when each relay needs 400 mW to close it then needs only 225 mW to stay closed. For all relays we need 900 mW permanently.
+
+To achieve this we would need a switching power supply for the relay hold voltage otherwise we would still need the 1.6 W to supply the relays. If the power supply can achieve a efficiency of 90% the whole power needed for the relays would then be 1 W.
+
+An alternative approach would be to control the relays with a PWM signal. The chosen controller only provides 6 PWM channels so a direct PWM for each relay (or even relay group) is not possible. But it may be possible to use the remaining PWM channel (4 are used for the AC bridge, one for the step-up converter) for the generation of the hold voltage for the relays. This would require an additional ADC input to control that voltage. From a cost view this could be better than using a dedicated switching power supply, so this option must be evaluated before going for the dedicated power supply.
+
+## AC EMI Filter
+
+[1]: https://sourceforge.net/p/os-si/wiki/The%20Requirements/
