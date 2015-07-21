@@ -1,14 +1,10 @@
-Welcome to Open Source Solar Inverter!
-==
+# Welcome to Open Source Solar Inverter!
 
-The project is currently in the planning stage where we collect [The Requirements] for the inverter.
+The project is currently in the planning stage where we collect [[The Requirements]] for the inverter.
 
-When the requirements are gathered and decided upon we will enter the [The Design] phase, which will be split into the several sub-projects, because there are so many different disciplines required to get a solar inverter up and running.
+When the requirements are gathered and decided upon we will enter the [[The Design]] phase, which will be split into the several sub-projects, because there are so many different disciplines required to get a solar inverter up and running.
 
-The implementation of [The Design] will be done mostly with free [Tools] to prevent licensing problems and to give everyone the opportunity to support the project.
+The implementation of [[The Design]] will be done mostly with free [[Tools]] to prevent licensing problems and to give everyone the opportunity to support the project.
 
-[Use Cases]
---
+## [[Use Cases]]
 
-[[members limit=20]]
-[[download_button]]
