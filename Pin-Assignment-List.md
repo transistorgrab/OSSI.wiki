@@ -1,7 +1,8 @@
 This page lists the pin mapping for the main inverter controller. 
 
-*Controller:* MKV30F64
-*Last modified:* 2015-06-21
+**Controller:** MKV30F64
+
+**Last modified:** 2015-06-21
 
 Pin No.|Function|functional<br />Group|Connected<br />Signal|I/O|Reset<br />value|post reset<br />initialisation|external<br /> <abbr title="Pull-Up">PU</abbr>/<abbr title="Pull-Down">PD</abbr>|Remarks
 ---|---|---|---|---|---|---|---|---
