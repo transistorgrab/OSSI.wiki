@@ -21,4 +21,5 @@ ID |Description
 ---|---
 LDR-001 | Similar through-hole devices should be placed in the same orientation whenever possible. <br />**Example:** Big electrolyte capacitors should all have their polarity marking pointing in the same direction to prevent errors when mounting them on the board. A wrong mounted device is therefore much easier to spot and helps preventing damages.
 LDR-002 | Areas with high voltage potentials should always be oriented horizontally to each other due to possible shorts when condensation occurs. 
-LDR-003 |
+LDR-003 | Through-hole devices with many pins in a row should be placed parallel to the flow direction (orthogonally to the solder wave) or at maximum with a 45° angle to it to prevent shorts during wave soldering.
+LDR-004 |
