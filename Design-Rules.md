@@ -13,7 +13,9 @@ SDR-004 | Some design tools (e.g. KiCAD) allow hidden pins on symbols, especiall
 SDR-005 | Ceramic capacitors on DC signals should have at least two times the voltage rating of the highest applied DC voltage because of the capacity loss due to DC bias. 
 SDR-006 | References on devices must be placed below or on the right side of the device. Rotated text must be oriented to be readable from the right edge of the page. <br />**Rationale:** This prevents confusion in densely drawn schematics what reference belongs to which device.
 SDR-007 | If there are circuits where the tolerance of the parts is relevant for the performance of the circuit (e.g. filters or supervisor circuits) the tolerance must be displayed in the schematic for the respective part. <br /> **Rationale:** this makes it easier in reviews or redesigns to spot the parts where special care must be taken to ensure the correct behaviour of the circuit.
-SDR-008 |
+SDR-008 | Mechanical parts like holes for mounting or standoffs must be provided in the schematic. PCB design elements like fiducial marks (needed for automated manufacturing) must be provided in the schematic. It is not allowed to place them only in the PCB data. **Rationale**: The schematic allows to add comments on those parts and also to connect them to a net, which may be necessary to ensure proper isolation coordination.
+SDR-009 | 
+SDR-010 |
 
 ## PCB Layout Design Rules
 
