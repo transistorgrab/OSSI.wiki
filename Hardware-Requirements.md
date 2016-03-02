@@ -1,4 +1,4 @@
-Here are the requirements listed for the hardware of the inverter. These that are either derived from [[The Requirements]] or are dictated by hardware design decisions or software requirements like for computing power.
+Here are the requirements listed for the hardware (electronics and power electronics) of the inverter. These are either derived from [[The Requirements]] or are dictated by hardware design decisions or software requirements like for computing power.
 Also features that have no link to other requirements are to be listed here for reference what should or must be implemented in the inverter software.
 
 <div style="background-color:#f0f0f0; font:8pt #505050;padding: 5px">The schema for requirement IDs is a text tag followed by a "-" sign follow by a number.
@@ -18,7 +18,9 @@ HARD-2001    | The hardware implementation must not use components "without" lea
 HARD-2002    | The design should use SMT devices where possible for higher design density. However smaller devices than 0603 package size or 0.5 mm pin spacing are not allowed.| |
 HARD-2003    | For a robust design resistors must not be used with more than 50% of their rated power dissipation.| |
 HARD-2004    | For a robust design the use of tantalum capacitors is not allowed. Tantalum capacitors are very sensitive and also have poor durability.| |
-HARD-2005    | For a robust design electrolytic capacitors should be rated 200% of the necessary capacity due to ageing effects (loss of capacity).| |
+HARD-2005    | For a robust design electrolytic capacitors should be rated 200% of the necessary capacity due to aging effects (loss of capacity).| |
+HARD-2006    | To provide a variety of possible connection means the connection for AC and DC to the board should be designed to allow for terminals with screws, cage clamps or even ring cable lugs (for nut and bolt connection).| |
+ | | |
  | | |
 **HARD-3000**| **Insulation Requirements**| |
 HARD-3001    | The spacing between positive and negative DC input must not be less than 3.5 mm for an input voltage of up to 600 VDC.| | [OSSI-2003][2]
