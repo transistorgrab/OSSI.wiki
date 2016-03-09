@@ -206,6 +206,8 @@ To achieve this we would need a switching power supply for the relay hold voltag
 
 An alternative approach would be to control the relays with a PWM signal. The chosen controller only provides 6 PWM channels so a direct PWM for each relay (or even relay group) is not possible. But it may be possible to use the remaining PWM channel (4 are used for the AC bridge, one for the step-up converter) for the generation of the hold voltage for the relays. This would require an additional ADC input to control that voltage. From a cost view this could be better than using a dedicated switching power supply, so this option must be evaluated before going for the dedicated power supply.
 
+If for some reason there is no need for a secure disconnect (e.g. the user always disconnects DC before doing anything on the inverter) It may be sufficient to use only one set of relays (2) to achieve the AC disconnect. However the design must enable to mount all of the required parts.
+
 ## AC EMI Filter
 
-[1]: https://sourceforge.net/p/os-si/wiki/The%20Requirements/
+[1]: https://github.com/transistorgrab/OSSI/wiki/The-Requirements
