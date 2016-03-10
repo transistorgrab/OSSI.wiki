@@ -66,13 +66,13 @@ Usable parts with this requirement and a reasonable price are available i.e. fro
 
 The analog inputs for the DC and AC voltage measurement need to be designed in a safe way for the applied high voltages.
 
-Amplifiers for the analog signals will be devices that support rail-to-rail operation to avoid the need for a symmetric power supply (negative supply voltage).
+Amplifiers for the analog signals will be devices that support rail-to-rail operation on the input and output to avoid the need for a symmetric power supply (negative supply voltage).
 
 The chosen controller supports automatic compare of ADC values so it may be possible to have a fast response to values out of limit without the need for external comparator circuits for several sources (e.g. DC link voltage or DC/AC current).
 
 Also the ADC supports averaging which may be used for oversampling of slower signals and better immunity against noise caused by the inverter operation.
 
-All analog input signals must be scaled for the used reference voltage. If the internal reference is used the maximum voltage is 1.195 V. For an external reference the voltage is defined as 2.5 V.
+All analog input signals must be scaled for the used reference voltage. If the internal reference is used the maximum voltage is 1.195 V. For an external reference the voltage is defined as 2.5 V. The preferred implementation due to resolution and signal to noise ratio is the external reference.
 
 ## DC Input Voltage Measurement
 
@@ -86,7 +86,7 @@ For external reference the scaling is 600 V:2.5 V   → 240:1
 
 This scaling is be done by high resistance values and therefore an impedance converter is necessary to drive the ADC.
 
-To keep the losses on the voltage divider low (<100 mW @ 600 V) the total resistance is calculated with P = U²/R ⇒ R = U²/P = (600 V)²/0,1 W = 3.6 M&Omega;.
+To keep the losses on the voltage divider low (<100 mW @ 600 V) the total resistance is calculated with P = U²÷R ⇒ R = U²/P = (600 V)²÷0,1 W = 3.6 M&Omega;.
 
 All resistors will need at least 1% accuracy.
 
@@ -98,7 +98,7 @@ To achieve the scaling for the <b>external reference the low side value</b> of t
 
 ## DC Link Voltage Measurement
 
-The DC link voltage measurement faces the same maximum voltages so the measurement curcuit will be 1:1 identical to the DC Input Voltage Measurement (same parts and scaling).
+The DC link voltage measurement faces the same maximum voltages so the measurement circuit will be 1:1 identical to the DC Input Voltage Measurement (same parts and scaling).
 
 
 ## AC Voltage Measurements
@@ -107,6 +107,23 @@ The design of the AC voltage measurements follows the design of the DC voltage m
 The amplifier for the measurements will have an offset of half of the used reference voltage so that negative and positive voltages can be measured.
 The maximum voltage for these measurements will be 400 V (peak voltage).
 
+## DC Current Measurement
+
+The DC current will be measured using a shunt resistor. Since this is a design with only one DC source there are no side effects from other input rails and also this is the cheapest way to measure a current.
+The shunt will be placed on the negative input. Therefore there is no high voltage difference between the ground for measurement and the shunt voltage.
+
+The maximum DC input current is defined with 10 A. The current measurement will be designed to be able to measure at least 20 A, which may occur in certain operation points of the boost converter.
+
+To use a small enough resistor the power across the resistor must not exceed 2 W (this is a common value for SMD parts). With 2 W and 20 A this results in a resistor value of R = P÷I² = (2 W)÷(400 A²) = *5 mΩ*.
+This then delivers V = R × I = 5 mΩ × 20 A = 100 mV.
+
+To get a good resolution this needs to be scaled to 2.5 V. The needed gain is g = (2.5 V)÷(100 mV) = 25. This is a good value and may not cause any problems regarding stability of the amplifier.
+
+A small offset will be introduced to be able to do a Zero-Offset-Calibration in software. Therefore the gain needs to be adjusted to incorporate that offset and still deliver a 20 A maximum resolution.
+
+By using the negative supply line for sensing the DC current there is one "problem". The measured voltage gets smaller (more negative) relative to measurement ground with higher current.
+Therefore (measurement) ground is defined that potential after the DC shunt relative to the negative supply terminal. GND—[shunt]—(−Terminal).
+This means the amplifier must be designed in a way that transforms a negative voltage in a positive voltage relative to measurement ground.
 
 # Power Supply
 
