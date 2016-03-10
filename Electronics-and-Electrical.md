@@ -125,6 +125,15 @@ By using the negative supply line for sensing the DC current there is one "probl
 Therefore (measurement) ground is defined that potential after the DC shunt relative to the negative supply terminal. GND—[shunt]—(−Terminal).
 This means the amplifier must be designed in a way that transforms a negative voltage in a positive voltage relative to measurement ground.
 
+## AC Current Measurement
+
+For the AC current measurement the same approach as for the DC current measurement does not work.
+The AC voltage has a specified maximum of about 400 V and a typical maximum of about 325 V against measurement ground, so there must be an insulated approach.
+
+Possible devices:
+* Allegro ACS722LLCTR-20AB-T
+* 
+
 # Power Supply
 
 Requirement [OSSI-3002][1] defines that the inverter will not be tied to a utility grid. Therefore the sole supply for the inverter and all the electronics is the DC source.
