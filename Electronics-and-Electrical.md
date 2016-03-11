@@ -1,7 +1,7 @@
 The requirements for the electronics and electrical designs are to be found here: [[Hardware Requirements]].
 For the implementation of the schematics and PCB layout there are several [[Design Rules]] to be followed.
 
-For a first implementation it may be useful to focus on a "micro inverter", meaning an inverter that is only supplied by a single solar panel with a maximum output power of 300 W.
+For a first implementation it may be useful to focus on a "micro inverter", meaning an inverter that is only supplied by a single solar panel with a maximum output power of 300 W.
 
 Even for this smaller device all the necessary building blocks for a bigger device are needed. 
 So in a further development step "only" the power electronics and control software parameters need to be modified. 
@@ -21,9 +21,9 @@ Main features of the chosen controller:
 
 - ARM Cortex-M4
 - FPU
-- 100 MHz core clock
-- 64 KiB program flash
-- 16 KiB RAM
+- 100 MHz core clock
+- 64 KiB program flash
+- 16 KiB RAM
 - 2 ADC
 - integrated reference voltage source
 - 6 channel PWM
@@ -53,12 +53,12 @@ Main features of the chosen controller:
 
 ## Reference Voltage
 
-The chosen controller features an internal voltage reference of 1.2 V with 0.25% initial accuracy at room temperature and a maximum temperature dependency over the whole temperature range of 15 mV. This equals to about 90 ppm. These values are not highest quality so it may be necessary to use an external voltage reference. Also all external analog signals then must be scaled to a maximum of 1.2 V which reduces the signal to noise ratio.
+The chosen controller features an internal voltage reference of 1.2 V with 0.25 % initial accuracy at room temperature and a maximum temperature dependency over the whole temperature range of 15 mV. This equals to about 90 ppm. These values are not highest quality so it may be necessary to use an external voltage reference. Also all external analog signals then must be scaled to a maximum of 1.2 V which reduces the signal to noise ratio.
 
 It may be possible to use the internal reference but an external reference must be provided even if only for optional use during the qualification phase of the inverter.
 
-An external reference voltage for the ADC will be set to 2.5 V. There are more devices available delivering this voltage and therefore cheaper devices available than devices that generate other reference voltages.
-A tolerance over temperature of 30 ppm/°C is acceptable (this will cause a maximum difference of 4.5 mV at +85°C). The initial tolerance should be better than 0.2% (the error will then be maximum 5 mV@+25°C).
+An external reference voltage for the ADC will be set to 2.5 V. There are more devices available delivering this voltage and therefore cheaper devices available than devices that generate other reference voltages.
+A tolerance over temperature of 30 ppm/°C is acceptable (this will cause a maximum difference of 4.5 mV at +85 °C). The initial tolerance should be better than 0.2 % (the error will then be maximum 5 mV@+25 °C).
 Usable parts with this requirement and a reasonable price are available i.e. from TI LM4030 or Intersil ISL21070.
 (If lower requirements are acceptable for the application there are even cheaper parts available.)
 
@@ -72,29 +72,29 @@ The chosen controller supports automatic compare of ADC values so it may be poss
 
 Also the ADC supports averaging which may be used for oversampling of slower signals and better immunity against noise caused by the inverter operation.
 
-All analog input signals must be scaled for the used reference voltage. If the internal reference is used the maximum voltage is 1.195 V. For an external reference the voltage is defined as 2.5 V. The preferred implementation due to resolution and signal to noise ratio is the external reference.
+All analog input signals must be scaled for the used reference voltage. If the internal reference is used the maximum voltage is 1.195 V. For an external reference the voltage is defined as 2.5 V. The preferred implementation due to resolution and signal to noise ratio is the external reference.
 
 ## DC Input Voltage Measurement
 
-The DC input must be designed for input voltages up to 600 V.
-Resistors in MELF or Mini-MELF packages provide a safe fail mode (they fail to "open circuit"). There are Mini-MELF resistors from Vishay that are rated for 200 V operating voltage (MELF (0207) are rated for 350 V).
+The DC input must be designed for input voltages up to 600 V.
+Resistors in MELF or Mini-MELF packages provide a safe fail mode (they fail to "open circuit"). There are Mini-MELF resistors from Vishay that are rated for 200 V operating voltage (MELF (0207) are rated for 350 V).
 For a safe design at least 3 resistors must be connected in series. To be safe against soldering errors (short over one device) one additional resistor should be applied in series.
 This means the voltage divider for the DC input voltage will be designed with 4 resistors with Mini-Melf (0204) package in the high voltage path and one or two resistors (depending on the needed value) connected to ground.
 
-For internal reference the scaling is 600 V:1.195 V → 502.1:1
-For external reference the scaling is 600 V:2.5 V   → 240:1
+For internal reference the scaling is 600 V:1.195 V → 502.1:1
+For external reference the scaling is 600 V:2.5 V   → 240:1
 
 This scaling is be done by high resistance values and therefore an impedance converter is necessary to drive the ADC.
 
-To keep the losses on the voltage divider low (<100 mW @ 600 V) the total resistance is calculated with P = U²÷R ⇒ R = U²/P = (600 V)²÷0,1 W = 3.6 M&Omega;.
+To keep the losses on the voltage divider low (<100 mW @ 600 V) the total resistance is calculated with P = U²÷R ⇒ R = U²/P = (600 V)²÷0.1 W = 3.6 M&Omega;.
 
-All resistors will need at least 1% accuracy.
+All resistors will need at least 1 % accuracy.
 
-The voltage divider with 4 resistors in series for the <b>high side</b> will then have 4 M&Omega; (<b>4 × 1 M&Omega;</b>).
+The voltage divider with 4 resistors in series for the *high side* will then have 4 M&Omega; (*4 × 1 M&Omega;*).
 
-To achieve the scaling for the <b>internal reference the low side</b> value of the divider calculates to 7.97 k&Omega;. The nearest value from E96 is <b>7.87 k&Omega;</b> which then leads to a scale of 508.3:1 or 600 V : 1.178 V. This ensures that for 600 V the resolution is sufficient.
+To achieve the scaling for the *internal reference the low side* value of the divider calculates to 7.97 k&Omega;. The nearest value from E96 is *7.87 k&Omega;* which then leads to a scale of 508.3:1 or 600 V : 1.178 V. This ensures that for 600 V the resolution is sufficient.
 
-To achieve the scaling for the <b>external reference the low side value</b> of the divider calculates to 16.67 k&Omega;. The nearest value from E96 is <b>16.5 k&Omega;</b> which then leads to a scale of 242.4:1 or 600V : 2.465 V. This ensures that for 600 V the resolution is sufficient.
+To achieve the scaling for the *external reference the low side value* of the divider calculates to 16.67 k&Omega;. The nearest value from E96 is *16.5 k&Omega;* which then leads to a scale of 242.4:1 or 600 V : 2.465 V. This ensures that for 600 V the resolution is sufficient.
 
 ## DC Link Voltage Measurement
 
@@ -105,24 +105,24 @@ The DC link voltage measurement faces the same maximum voltages so the measureme
 
 The design of the AC voltage measurements follows the design of the DC voltage measurement. All voltage dividers will be designed with 4 resistors in the high side and 1 resistor in the low side.
 The amplifier for the measurements will have an offset of half of the used reference voltage so that negative and positive voltages can be measured.
-The maximum voltage for these measurements will be 400 V (peak voltage).
+The maximum voltage for these measurements will be 400 V (peak (to peak) voltage).
 
 ## DC Current Measurement
 
 The DC current will be measured using a shunt resistor. Since this is a design with only one DC source there are no side effects from other input rails and also this is the cheapest way to measure a current.
 The shunt will be placed on the negative input. Therefore there is no high voltage difference between the ground for measurement and the shunt voltage.
 
-The maximum DC input current is defined with 10 A. The current measurement will be designed to be able to measure at least 20 A, which may occur in certain operation points of the boost converter.
+The maximum DC input current is defined with 10 A. The current measurement will be designed to be able to measure at least 20 A, which may occur in certain operation points of the boost converter.
 
-To use a small enough resistor the power across the resistor must not exceed 2 W (this is a common value for SMD parts). With 2 W and 20 A this results in a resistor value of R = P÷I² = (2 W)÷(400 A²) = *5 mΩ*.
-This then delivers V = R × I = 5 mΩ × 20 A = 100 mV.
+To use a small enough resistor the power across the resistor must not exceed 2 W (this is a common value for SMD parts). With 2 W and 20 A this results in a resistor value of R = P÷I² = (2 W)÷(400 A²) = *5 mΩ*.
+This then delivers V = R × I = 5 mΩ × 20 A = 100 mV.
 
-To get a good resolution this needs to be scaled to 2.5 V. The needed gain is g = (2.5 V)÷(100 mV) = 25. This is a good value and may not cause any problems regarding stability of the amplifier.
+To get a good resolution this needs to be scaled to 2.5 V. The needed gain is g = (2.5 V)÷(100 mV) = 25. This is a good value and may not cause any problems regarding stability of the amplifier.
 
-A small offset will be introduced to be able to do a Zero-Offset-Calibration in software. Therefore the gain needs to be adjusted to incorporate that offset and still deliver a 20 A maximum resolution.
+A small offset will be introduced to be able to do a Zero-Offset-Calibration in software. Therefore the gain needs to be adjusted a little to incorporate that offset and still deliver a 20 A maximum resolution.
 
-By using the negative supply line for sensing the DC current there is one "problem". The measured voltage gets smaller (more negative) relative to measurement ground with higher current.
-Therefore (measurement) ground is defined that potential after the DC shunt relative to the negative supply terminal. GND—[shunt]—(−Terminal).
+By using the negative supply line for sensing the DC current there is one "problem". The measured voltage gets smaller (more negative) with higher current relative to measurement ground.
+Therefore (measurement/signal) ground is defined the potential after the DC shunt relative to the negative supply terminal. ⇒ GND—[shunt]—(−Terminal).
 This means the amplifier must be designed in a way that transforms a negative voltage in a positive voltage relative to measurement ground.
 
 ## AC Current Measurement
@@ -130,28 +130,44 @@ This means the amplifier must be designed in a way that transforms a negative vo
 For the AC current measurement the same approach as for the DC current measurement does not work.
 The AC voltage has a specified maximum of about 400 V and a typical maximum of about 325 V against measurement ground, so there must be an insulated approach.
 
-Possible devices:
-* Allegro ACS722LLCTR-20AB-T
-* 
+Possible solutions:
+
+### Allegro ACS722LLCTR-20AB-T
+
+This device provides a simple interface and also the required insulation strength (only basic insulation required).
+The device is available in different current ratings (5, 10, 20 and 40 A) and with unipolar or bipolar output.
+For our application we choose the 20 A bipolar type which should give us enough headroom beyond the max. 10 A nominal AC output current.
+
+The device has an offset of ½ V_in. The device is powered with 3.3 V which means the output is centered around 1.65 V.
+With 2.5 V maximum input voltage to the ADC this would mean a loss of resolution due to the non-symmetry relative to the ADC voltage range.
+
+To work around this and also to guarantee a precise output voltage there are two measures to use this device:
+* provide a stable input voltage to the sensor and
+* scale the output down to 0..2.5 V. 
+
+Since we already have a reference voltage we can use it to feed it into a operational amplifier and scale it up to precisely 3.1 V. The sensor needs minimum 3.0 V and with some tolerance to the 3.3 V power supply this should provide us with enough margin even in a worst case situation.
+An operational amplifier with a PNP transistor can act as a low cost LDO for this use case. alternatively an adjustable precision LDO could also be used.
+
+The output signal of the current sensor needs to be scaled down then from 3.1 V to 2.5 V max. The corresponding voltage divider then has a value ratio of 1:0.24 (for example 1 k&Omega;:240 &Omega;). This will be followed by a impedance converter (OP) to provide the necessary drive strength for the ADC.
 
 # Power Supply
 
 Requirement [OSSI-3002][1] defines that the inverter will not be tied to a utility grid. Therefore the sole supply for the inverter and all the electronics is the DC source.
 
-The requirement [OSSI-2002][1] defines that modules starting with 100 W should be usable with the inverter. Therefore the supply for the inverter electronics/power electronics must be able to start with a DC input voltage of about 15 V. (research showed that modules with such low output power have a Vmpp of about 18 V)
+The requirement [OSSI-2002][1] defines that modules starting with 100 W should be usable with the inverter. Therefore the supply for the inverter electronics/power electronics must be able to start with a DC input voltage of about 15 V. (research showed that modules with such low output power have a Vmpp of about 18 V)
 
-The requirement [OSSI-2003][1] defines a maximum DC input voltage of about 600 V.
+The requirement [OSSI-2003][1] defines a maximum DC input voltage of about 600 V.
 
 That would require the power supply to run over a input voltage range of 1:40.
 
-For a maximum output voltage of 240 VAC a DC link voltage of at least 340 VDC is required. For 15 VDC input voltage the boost converter must push this voltage to a voltage about 23 times higher. A good average for the worst case efficiency factor η of a boost converter is assumed at about 80%.
-Therefore after the boost stage the available power left is 80W. The electronics and power electronics will probably need about 5W. Then 75W are left. If the inverter bridge has an efficiency of 96% or better then only approximately 72W are available at the AC output. This may be enough to supply low power devices like radio or battery chargers.
-*It stands to discussion if the requirement of 15V lowest DC input voltage is achievable with a reasonable design effort.* (os-si-man, 2015-03-22)
+For a maximum output voltage of 240 VAC a DC link voltage of at least 340 VDC is required. For 15 VDC input voltage the boost converter must push this voltage to a voltage about 23 times higher. A good average for the worst case efficiency factor η of a boost converter is assumed at about 80 %.
+Therefore after the boost stage the available power left is 80 W. The electronics and power electronics will probably need about 5 W. Then 75 W are left. If the inverter bridge has an efficiency of 96 % or better then only approximately 72 W are available at the AC output. This may be enough to supply low power devices like radio or battery chargers.
+*It stands to discussion if the requirement of 15 V lowest DC input voltage is achievable with a reasonable design effort.* (os-si-man, 2015-03-22)
 
 ## Rail voltage supply
 
-To limit the need for regulators capable of high input voltages the DC input voltage of the inverter will be regulated to a rail voltage of 15 V because the required startup voltage of the inverter is defined at 15 V. Also IGBT gates are commonly driven with 15 V so this voltage will be directly used for this purpose too.
-An under-voltage lockout that disables all dependent circuitry will be generated at 13 V.
+To limit the need for regulators capable of high input voltages the DC input voltage of the inverter will be regulated to a rail voltage of 15 V because the required startup voltage of the inverter is defined at 15 V. Also IGBT gates are commonly driven with 15 V so this voltage will be directly used for this purpose too.
+An under-voltage lockout that disables all dependent circuitry will be generated at 13 V.
 All connected circuitry must be able to operate safely within this voltage range.
 
 ST produces the [VIPer16 device](http://www.st.com/web/catalog/sense_power/FM142/CL1454/SC432/SS1635/PF219981) that may be able to provide the needed power.
@@ -159,26 +175,26 @@ ST produces the [VIPer16 device](http://www.st.com/web/catalog/sense_power/FM142
 Before a decision for a specific part is possible the necessary power needs to be estimated.
 
 Main power drains:
-- AC bridge (?? W)
-- AC relays (1 W)
-- DC booster stage (?? W)
-- main controller with analog input circuitry (?? W)
+- AC bridge (?? W)
+- AC relays (1 W)
+- DC booster stage (?? W)
+- main controller with analog input circuitry (?? W)
 
 ## Electronics supply
 
 **Required voltages:**
 
-- Analog circuits and digital drivers: t.b.d. V
-- Controller circuit: 3.3 V
-- External interface ciruitry: t.b.d. V
+- Analog circuits and digital drivers: t.b.d. V
+- Controller circuit: 3.3 V
+- External interface ciruitry: t.b.d. V
 
-## 3.3 V supply
+## 3.3 V supply
 
-The main controller requires a single supply voltage of 3.3 V. For the main controller this voltage can be as low as 1.71 V and as high as 3.6 V. The JTAG requirements of the controller limit the lowest voltage to 2.7 V.
+The main controller requires a single supply voltage of 3.3 V. For the main controller this voltage can be as low as 1.71 V and as high as 3.6 V. The JTAG requirements of the controller limit the lowest voltage to 2.7 V.
 
-The main controller datasheet states a maximum current consumption of less than 25 mA.
+The main controller datasheet states a maximum current consumption of less than 25 mA.
 
-For a linear power supply this would mean a power dissipation of about (15 - 3.3)V * 25 mA= 11.7 V * 25 mA = 292,5 mW. The efficiency would be (3.3 V)/(15 V)= 22%.
+For a linear power supply this would mean a power dissipation of about (15 - 3.3) V * 25 mA= 11.7 V * 25 mA = 292,5 mW. The efficiency would be (3.3 V)/(15 V)= 22%.
 The efficiency is really low. But the losses are also small so a linear power supply would be the preferred choice because of the low cost of it and the robustness and the low risk of EMI emissions.
 
 A step down converter would be much more complex, more expensive and yield more risk of EMI emissions.
@@ -193,7 +209,7 @@ It also must protect the inverter from dangerous voltages which may occur during
 ## DC Booster
 
 The DC Booster has the job to generate a high enough (link) voltage in the intermediate circuit for a sufficient AC output voltage.
-It needs to operate from 15 VDC input voltage to about 350 VDC and must not be damaged by voltages up to 600 VDC.
+It needs to operate from 15 VDC input voltage to about 350 VDC and must not be damaged by voltages up to 600 VDC.
 
 ## Link Voltage Buffer
 
@@ -208,7 +224,7 @@ The inverter bridge generates the AC voltage with the rated AC current. It shoul
 
 The inverter bridge will be designed with IGBT devices because this is the current state of the art. It will be realized with discrete devices not with modules because modules have a high price tag and there are only few modules available.
 
-The IGBT will have a voltage rating of 600 V and a minimum current rating of 10 A.
+The IGBT will have a voltage rating of 600 V and a minimum current rating of 10 A.
 
 The supply for the high-side switches can be realized with bootstrapping or it can be done with an isolated power supply. It needs to be evaluated which is the best suited approach for this design.
 
@@ -216,19 +232,19 @@ The supply for the high-side switches can be realized with bootstrapping or it c
 
 The AC relays provide a safe disconnection from the connected grid. They must be able to carry the rated current at the highest inverter temperature.
 
-There are several relays for a good price available that can carry up to 10 A AC and need a control voltage of 12 V (i.e. TE and Omron are possible suppliers). However those relays are only single pole. For a safe disconnection of the inverter circuit from the AC output 4 of those relays are necessary. Relays with two poles are rare and very expensive.
+There are several relays for a good price available that can carry up to 10 A AC and need a control voltage of 12 V (i.e. TE and Omron are possible suppliers). However those relays are only single pole. For a safe disconnection of the inverter circuit from the AC output 4 of those relays are necessary. Relays with two poles are rare and very expensive.
 
-Each of those relays needs up to 400 mW to close. However this power is only needed during the closing phase. To stay closed the relays afford a lower voltage (about 75%) and therefore the power needed is also smaller.
+Each of those relays needs up to 400 mW to close. However this power is only needed during the closing phase. To stay closed the relays afford a lower voltage (about 75%) and therefore the power needed is also smaller.
 
 Because there is only the ohmic resistance effective Ohms Law applies:
 P = U²/R
 
 Since the resistance does not change the relative power can the be calculated by
-dP = (dU)² and therefore dP = (75%)² = 56.25%.
+dP = (dU)² and therefore dP = (75 %)² = 56.25 %.
 
-So when each relay needs 400 mW to close it then needs only 225 mW to stay closed. For all relays we need 900 mW permanently.
+So when each relay needs 400 mW to close it then needs only 225 mW to stay closed. For all relays we need 900 mW permanently.
 
-To achieve this we would need a switching power supply for the relay hold voltage otherwise we would still need the 1.6 W to supply the relays. If the power supply can achieve a efficiency of 90% the whole power needed for the relays would then be 1 W.
+To achieve this we would need a switching power supply for the relay hold voltage otherwise we would still need the 1.6 W to supply the relays. If the power supply can achieve a efficiency of 90% the whole power needed for the relays would then be 1 W.
 
 An alternative approach would be to control the relays with a PWM signal. The chosen controller only provides 6 PWM channels so a direct PWM for each relay (or even relay group) is not possible. But it may be possible to use the remaining PWM channel (4 are used for the AC bridge, one for the step-up converter) for the generation of the hold voltage for the relays. This would require an additional ADC input to control that voltage. From a cost view this could be better than using a dedicated switching power supply, so this option must be evaluated before going for the dedicated power supply.
 
