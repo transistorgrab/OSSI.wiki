@@ -224,6 +224,13 @@ Using LTspice as a simulation tool showed that not many manufacturer provided IG
 
 The driver circuit will in a first attempt be designed with discrete components. This is due to the price of integrated gate drivers. Also discrete components allow for more alternatives than a special component, which may be an advantage when sourcing is a problem.
 
+The simulation of the booster circuit showed that the inductor for the boost converter needs a inductance of about 470 µH for low input voltages. ([The calculator on this site](http://www.daycounter.com/Calculators/Switching-Converter-Calculator2.phtml) reports ~400 µH, so this seems to be not too far off). The final inductor will need a inductance between 0.4 and 1.0 mH.
+
+It also shows that low input voltages limit the available output power. So while it may be possible to work with low input voltages of about 20 V it may lead to losses inside the inverter that completely consume that low energy from the source. We should aim for at least 80 V input voltage for usable AC output.
+
+Due to the relatively low switching frequency of 16 kHz and the maximum current of 10 A there seems to be no catalog part available. This means the inductor needs to be a custom component with a defined core and appropriate winding.
+
+An additional problem then is the mounting of the inductor in the enclosure or on the board.
 
 ## Link Voltage Buffer
 
@@ -241,6 +248,7 @@ The inverter bridge will be designed with IGBT devices because this is the curre
 The IGBT will have a voltage rating of 600 V and a minimum current rating of 10 A.
 
 The supply for the high-side switches can be realized with bootstrapping or it can be done with an isolated power supply. It needs to be evaluated which is the best suited approach for this design.
+
 
 ## AC Relays
 
