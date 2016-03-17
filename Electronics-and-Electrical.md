@@ -170,15 +170,15 @@ To limit the need for regulators capable of high input voltages the DC input vol
 An under-voltage lockout that disables all dependent circuitry will be generated at 13 V.
 All connected circuitry must be able to operate safely within this voltage range.
 
-ST produces the [VIPer16 device](http://www.st.com/web/catalog/sense_power/FM142/CL1454/SC432/SS1635/PF219981) that may be able to provide the needed power.
+ST produces the [VIPer16 device](http://www.st.com/web/catalog/sense_power/FM142/CL1454/SC432/SS1635/PF219981) that may be able to provide the needed power. This device has an adjustable output voltage from 3.3 V up and an output current limit of 0.38 A.This means with 15 V output voltage this device can deliver maximum 5.7 W. Also the starting voltage of the device is typically 50 V, which may be too high regarding the startup voltage of the inverter.
 
 Before a decision for a specific part is possible the necessary power needs to be estimated.
 
 Main power drains:
 - AC bridge (?? W)
 - AC relays (1 W)
-- DC booster stage (?? W)
-- main controller with analog input circuitry (?? W)
+- DC booster stage (0.1 W)
+- main controller with analog input circuitry (90 mW: controller: max. 25 mA@3.3 V + 8 analog channels × max. 1 mW)
 
 ## Electronics supply
 
@@ -186,7 +186,7 @@ Main power drains:
 
 - Analog circuits and digital drivers: t.b.d. V
 - Controller circuit: 3.3 V
-- External interface ciruitry: t.b.d. V
+- External interface circuitry: t.b.d. V
 
 ## 3.3 V supply
 
@@ -195,7 +195,7 @@ The main controller requires a single supply voltage of 3.3 V. For the main co
 The main controller datasheet states a maximum current consumption of less than 25 mA.
 
 For a linear power supply this would mean a power dissipation of about (15 - 3.3) V * 25 mA= 11.7 V * 25 mA = 292,5 mW. The efficiency would be (3.3 V)/(15 V)= 22%.
-The efficiency is really low. But the losses are also small so a linear power supply would be the preferred choice because of the low cost of it and the robustness and the low risk of EMI emissions.
+The efficiency is really low. But the losses are also small so a linear power supply would be the preferred choice because of the low cost of it and the robustness and the low risk of EMI emissions. A LM317 or similar will be used.
 
 A step down converter would be much more complex, more expensive and yield more risk of EMI emissions.
 
@@ -222,7 +222,9 @@ Therefore the booster circuit will be designed around an IGBT.
 
 Using LTspice as a simulation tool showed that not many manufacturer provided IGBT spice models work well with it. The only ones that could be used to simulate the driver circuit were from ON semiconductor. This does not necessarily mean the circuit will be designed with ON components. The actual IGBT will be chosen according to the current and voltage requirements.
 
-The driver circuit will in a first attempt be designed with discrete components. This is due to the price of integrated gate drivers. Also discrete components allow for more alternatives than a special component, which may be an advantage when sourcing is a problem.
+The driver circuit will in a first attempt be designed with discrete components. This is due to the price of integrated gate drivers. Also discrete components allow for more alternatives than a special component, which may be an advantage when sourcing is a problem. 
+With the current implementation with discrete MOSFET components the minimum active period of the IGBT is about 1.5 us. At 16 kHz this means the minimum PWM duty cycle is 2.4 % (even if the applied PWM is at 0.5 µs(0.8 %)). Also the turn-on delay is at about 0.5 us. The maximum PWM duty cycle is defined by the IGBT which needs a turn-off duration of at least 1 µs which at 16 kHz means the duty cycle must not exceed 97% for proper boost operation.
+The power consumption of the circuit is according to the simulation about 100 mW peak in continuous operation.
 
 The simulation of the booster circuit showed that the inductor for the boost converter needs a inductance of about 470 µH for low input voltages. ([The calculator on this site](http://www.daycounter.com/Calculators/Switching-Converter-Calculator2.phtml) reports ~400 µH, so this seems to be not too far off). The final inductor will need a inductance between 0.4 and 1.0 mH.
 
