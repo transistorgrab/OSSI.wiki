@@ -218,8 +218,11 @@ Because we expect lower input voltages with only some solar cells attached the b
 
 Because we aim for at least 16 kHz switching frequency the switching losses are almost identical between MOSFET and IGBT.
 
-Therefore the booster circuit will be designed around a IGBT. 
+Therefore the booster circuit will be designed around an IGBT. 
 
+Using LTspice as a simulation tool showed that not many manufacturer provided IGBT spice models work well with it. The only ones that could be used to simulate the driver circuit were from ON semiconductor. This does not necessarily mean the circuit will be designed with ON components. The actual IGBT will be chosen according to the current and voltage requirements.
+
+The driver circuit will in a first attempt be designed with discrete components. This is due to the price of integrated gate drivers. Also discrete components allow for more alternatives than a special component, which may be an advantage when sourcing is a problem.
 
 
 ## Link Voltage Buffer
