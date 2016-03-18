@@ -274,6 +274,10 @@ An alternative approach would be to control the relays with a PWM signal. The ch
 
 If for some reason there is no need for a secure disconnect (e.g. the user always disconnects DC before doing anything on the inverter) It may be sufficient to use only one set of relays (2) to achieve the AC disconnect. However the design must enable to mount all of the required parts.
 
+The first implementation will be done using relays from Tyco (Part.No. 1461402-6). This relays contacts are rated for 2500 VA and therefore meet the power requirements.The insulation requirements also fit.
+
+
+
 ## AC EMI Filter
 
 [1]: https://github.com/transistorgrab/OSSI/wiki/The-Requirements
