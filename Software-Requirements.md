@@ -7,6 +7,8 @@ E.g. the first section will be "1000" with the first requirement being "1001". T
 
 Requirement ID | Description | Status | implements
 ---------------|-------------|--------|-----------
+**SOFT-0000**| **General**| |
+SOFT-0001    | The software of the inverter must use a <abbr title="Real Time Operation System">RTOS</abbr> to enable porting of the software to other platforms with a minimum of effort. Also a RTOS provides security features and schedulers which are necessary in a safety relevant environment. Examples for RTOS that may be used: [FreeRTOS](http://www.freertos.org/), [PicoOS](http://picoos.sourceforge.net/index.html).
 **SOFT-1000**| **Debugging**| |
 SOFT-1001    | The software must provide an interface (e.g. UART, USB…) for debugging, readout of system parameters, setting of system behaviour via parameters… | open |
 SOFT-1001-1  | The access to this parameters must be limited to the local interface and not be accessible via any optional communication interface| open |
