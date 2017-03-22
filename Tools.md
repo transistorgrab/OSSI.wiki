@@ -8,4 +8,4 @@ Mechanical Tools
 
 Drawing
 --
-- [Inkscape](https://inkscape.org) vector drawing tool, runs on Windows, Mac OS X, and Linux. At the time of this writing (2015-07-21) only the last stable version (48.5.1) should be used, since the latest released version (0.91) at least for Windows has some unresolved issues that prevent stable operation.
+- [Inkscape](https://inkscape.org) vector drawing tool, runs on Windows, Mac OS X, and Linux. At the time of this writing (2015-07-21) only the last stable version (48.5.1) should be used, the latest released version (0.92) still has some issues that do not promote it for serious use. (e.g. "Courier" bug)
