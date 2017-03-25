@@ -15,7 +15,21 @@ SDR-006 | References on devices must be placed below or on the right side of the
 SDR-007 | If there are circuits where the tolerance of the parts is relevant for the performance of the circuit (e.g. filters or supervisor circuits) the tolerance must be displayed in the schematic for the respective part. <br /> **Rationale:** this makes it easier in reviews or redesigns to spot the parts where special care must be taken to ensure the correct behaviour of the circuit.
 SDR-008 | Mechanical parts like holes for mounting or standoffs must be provided in the schematic. PCB design elements like fiducial marks (needed for automated manufacturing) must be provided in the schematic. It is not allowed to place them only in the PCB data. **Rationale**: The schematic allows to add comments on those parts and also to connect them to a net, which may be necessary to ensure proper isolation coordination.
 SDR-009 | When drawing connections in the schematic aim for a low number of wires crossing each other. Crossing wires make a schematic harder to read and may be mistaken as a intended connection.
-SDR-010 |
+SDR-010 | When there are components that are placed in the schematic but should not be mounted on the PCB they must contain a Field 'NoMount'. The value of this field must be set to 'n.m.' and made visible in the schematic. **Rationale**: This allows for providing mounting space for optional components that are not needed immediately. Also when exporting the Partlist this provides the information what parts must be ordered.
+SDR-011 |
+
+## Components Library Design Rules
+
+ID |Description
+---|---
+CDR-001 | Component Outlines and Pins are drawn with lines 0.3 mm thick.
+CDR-002 | Reference Designator and Component Name are 1 mm high.
+CDR-003 | Pin Numbers are 0.8 mm high.
+CDR-004 | Each component symbol needs the standard fields: Reference, Value, Footprint, Datasheet.
+CDR-005 | Each component symbol needs the additional fields: Manufacturer, Partnumber, Supplier, Order No. Theses fields are per default not visible and only toggled to visible when needed. These fields have a text high of 0.9 mm.<br /> **Rationale**: When exporting the Partlist these Fields (and corresponding Values) are necessary to actually be able to order the parts.
+CDR-006 | Components where there are special requirements regarding accuracy must contain a Field 'Tolerance' (e.g. Resistors, Capacitors). This field is not visible per default and only toggled visible on parts that need it. The text height is 1 mm.
+CDR-007 | On components with more than 2 pins the pin numbers must be displayed (e.g. transistors, MOSFETS, ICs…). This makes it possible to choose the right footprint for the respective part especially for transistors and such.
+
 
 ## PCB Layout Design Rules
 
