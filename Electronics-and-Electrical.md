@@ -145,10 +145,10 @@ To work around this and also to guarantee a precise output voltage there are two
 * provide a stable input voltage to the sensor and
 * scale the output down to 0..2.5 V. 
 
-Since we already have a reference voltage we can use it to feed it into a operational amplifier and scale it up to precisely 3.1 V. The sensor needs minimum 3.0 V and with some tolerance to the 3.3 V power supply this should provide us with enough margin even in a worst case situation.
+Since we already have a reference voltage we can use it to feed it into an operational amplifier and scale it up to precisely 3.1 V. The sensor needs minimum 3.0 V and with some tolerance to the 3.3 V power supply this should provide us with enough margin even in a worst case situation.
 An operational amplifier with a PNP transistor can act as a low cost LDO for this use case. alternatively an adjustable precision LDO could also be used.
 
-The output signal of the current sensor needs to be scaled down then from 3.1 V to 2.5 V max. The corresponding voltage divider then has a value ratio of 1:0.24 (for example 1 k&Omega;:240 &Omega;). This will be followed by a impedance converter (OP) to provide the necessary drive strength for the ADC. The sensor output needs at least 4.7 k&Omega; output resistance so the actual resistor combination must need that requirement while fulfilling the required ratio.
+The output signal of the current sensor needs to be scaled down then from 3.1 V to 2.5 V max. The corresponding voltage divider then has a value ratio of 1:0.24 (for example 1 k&Omega;:240 &Omega;). This will be followed by a impedance converter (OP) to provide the necessary drive strength for the ADC. The sensor output needs at least 4.7 k&Omega; output resistance so the actual resistor combination must meet that requirement while fulfilling the required ratio.
 
 # Power Supply
 
