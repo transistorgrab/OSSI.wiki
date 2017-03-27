@@ -123,7 +123,7 @@ A small offset will be introduced to be able to do a Zero-Offset-Calibration in 
 
 By using the negative supply line for sensing the DC current there is one "problem". The measured voltage gets smaller (more negative) with higher current relative to measurement ground.
 Therefore (measurement/signal) ground is defined the potential after the DC shunt relative to the negative supply terminal. ⇒ GND—[shunt]—(−Terminal).
-This means the amplifier must be designed in a way that transforms a negative voltage in a positive voltage relative to measurement ground.
+This means the amplifier must be designed in a way that transforms a negative voltage to a positive voltage relative to measurement ground.
 
 ## AC Current Measurement
 
