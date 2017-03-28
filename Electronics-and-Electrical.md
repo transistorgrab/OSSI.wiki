@@ -234,6 +234,12 @@ Due to the relatively low switching frequency of 16 kHz and the maximum curren
 
 An additional problem then is the mounting of the inductor in the enclosure or on the board.
 
+Due to the challenges written above it may be easier to design the booster circuit with a transformer. Since the first implementation aims at about 300 W output power only up to 3 solar panels may be connected to the input.
+
+Solar panels with 100 W output power have about 18 V working voltage. 3 of them combined provide about 54 V working voltage and a little more than 60 V open circuit voltage. A 300 W module has a working voltage of about 38 V and an open circuit voltage of about 46 V.
+
+The link voltage must always be at least 230 V * √(2) + 20 V = 345 V for sufficient output voltage. With an input voltage range from 15 to 55 V this means the input voltage must be boosted by a factor from 5 to 23. 
+
 ## Link Voltage Buffer
 
 The link voltage buffer has the job to hold enough energy for the AC inverter to work with the rated output current at the rated AC voltage (depending on the available DC power).
