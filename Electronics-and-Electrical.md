@@ -114,10 +114,10 @@ The shunt will be placed on the negative input. Therefore there is no high volta
 
 The maximum DC input current is defined with 10 A. The current measurement will be designed to be able to measure at least 20 A, which may occur in certain operation points of the boost converter.
 
-To use a small enough resistor the power across the resistor must not exceed 2 W (this is a common value for SMD parts). With 2 W and 20 A this results in a resistor value of R = P÷I² = (2 W)÷(400 A²) = *5 mΩ*.
+To use a small enough resistor the power across the resistor must not exceed 2 W (this is a common value for SMD parts). With 2 W and 20 A this results in a resistor value of R = P÷I² = (2 W)÷(400 A²) = *5 mΩ*.
 This then delivers V = R × I = 5 mΩ × 20 A = 100 mV.
 
-To get a good resolution this needs to be scaled to 2.5 V. The needed gain is g = (2.5 V)÷(100 mV) = 25. This is a good value and may not cause any problems regarding stability of the amplifier.
+To get a good resolution this needs to be scaled to 2.5 V. The needed gain is g = (2.5 V)÷(100 mV) = 25. This is a good value and may not cause any problems regarding stability of the amplifier.
 
 A small offset will be introduced to be able to do a Zero-Offset-Calibration in software. Therefore the gain needs to be adjusted a little to incorporate that offset and still deliver a 20 A maximum resolution.
 
@@ -128,7 +128,7 @@ This means the amplifier must be designed in a way that transforms a negative vo
 ## AC Current Measurement
 
 For the AC current measurement the same approach as for the DC current measurement does not work.
-The AC voltage has a specified maximum of about 400 V and a typical maximum of about 325 V against measurement ground, so there must be an insulated approach.
+The AC voltage has a specified maximum of about 400 V and a typical maximum of about 325 V against measurement ground, so there must be an insulated approach.
 
 Possible solutions:
 
@@ -154,7 +154,7 @@ The output signal of the current sensor needs to be scaled down then from 3.1 
 
 Requirement [OSSI-3002][1] defines that the inverter will not be tied to a utility grid. Therefore the sole supply for the inverter and all the electronics is the DC source.
 
-The requirement [OSSI-2002][1] defines that modules starting with 100 W should be usable with the inverter. Therefore the supply for the inverter electronics/power electronics must be able to start with a DC input voltage of about 15 V. (research showed that modules with such low output power have a Vmpp of about 18 V)
+The requirement [OSSI-2002][1] defines that modules starting with 100 W should be usable with the inverter. Therefore the supply for the inverter electronics/power electronics must be able to start with a DC input voltage of about 15 V. (research showed that modules with such low output power have a Vmpp of about 18 V)
 
 The requirement [OSSI-2003][1] defines a maximum DC input voltage of about 600 V.
 
@@ -166,7 +166,7 @@ Therefore after the boost stage the available power left is 80 W. The electron
 
 ## Rail voltage supply
 
-To limit the need for regulators capable of high input voltages the DC input voltage of the inverter will be regulated to a rail voltage of 15 V because the required startup voltage of the inverter is defined at 15 V. Also IGBT gates are commonly driven with 15 V so this voltage will be directly used for this purpose too.
+To limit the need for regulators capable of high input voltages the DC input voltage of the inverter will be regulated to a rail voltage of 15 V because the required startup voltage of the inverter is defined at 15 V. Also IGBT gates are commonly driven with 15 V so this voltage will be directly used for this purpose too.
 An under-voltage lockout that disables all dependent circuitry will be generated at 13 V.
 All connected circuitry must be able to operate safely within this voltage range.
 
@@ -234,11 +234,11 @@ Due to the relatively low switching frequency of 16 kHz and the maximum curren
 
 An additional problem then is the mounting of the inductor in the enclosure or on the board.
 
-Due to the challenges written above it may be easier to design the booster circuit with a transformer. Since the first implementation aims at about 300 W output power only up to 3 solar panels may be connected to the input.
+Due to the challenges written above it may be easier to design the booster circuit with a transformer. Since the first implementation aims at about 300 W output power only up to 3 solar panels may be connected to the input.
 
-Solar panels with 100 W output power have about 18 V working voltage. 3 of them combined provide about 54 V working voltage and a little more than 60 V open circuit voltage. A 300 W module has a working voltage of about 38 V and an open circuit voltage of about 46 V.
+Solar panels with 100 W output power have about 18 V working voltage. 3 of them combined provide about 54 V working voltage and a little more than 60 V open circuit voltage. A 300 W module has a working voltage of about 38 V and an open circuit voltage of about 46 V.
 
-The link voltage must always be at least 230 V * √(2) + 20 V = 345 V for sufficient output voltage. With an input voltage range from 15 to 55 V this means the input voltage must be boosted by a factor from 5 to 23. 
+The link voltage must always be at least 230 V * √(2) + 20 V = 345 V for sufficient output voltage. With an input voltage range from 15 to 55 V this means the input voltage must be boosted by a factor from 5 to 23. 
 
 ## Link Voltage Buffer
 
