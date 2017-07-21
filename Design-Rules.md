@@ -30,6 +30,11 @@ CDR-005 | Each component symbol needs the additional fields: Manufacturer, Partn
 CDR-006 | Components where there are special requirements regarding accuracy must contain a Field 'Tolerance' (e.g. Resistors, Capacitors). This field is not visible per default and only toggled visible on parts that need it. The text height is 1 mm.
 CDR-007 | On components with more than 2 pins the pin numbers must be displayed (e.g. transistors, MOSFETS, ICs…). This makes it possible to choose the right footprint for the respective part especially for transistors and such.
 
+## Footprint Library Design Rules
+ID |Description
+---|---
+FDR-001 | If through hole resistors are in use at least 1 mm straight wire length to the component body must be maintained. This reduces stress to the component when bending the wires during manufacturing. For standard sized resistors (0.25 W power rating) this means the minimum distance between the pins (center of hole) should be no less than 10 mm.
+ | 
 
 ## PCB Layout Design Rules
 
