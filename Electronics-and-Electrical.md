@@ -212,7 +212,7 @@ The DC Booster has the job to generate a high enough (link) voltage in the inter
 It needs to operate from 15 VDC input voltage to about 350 VDC and must not be damaged by voltages up to 600 VDC.
 There seems to be no clear advantage or disadvantage using MOSFET or IGBT as a semiconductor for the booster.
 
-Regarding the maximum DC input current of 10 A an IGBT with <2 A V_CE has lower losses (about 20 W) than a MOSFET with 0.5 &Omega; R_DSon (about 50 W). And even at only 5 A the IGBT is better with 10 W vs. 12.5 W.
+Regarding the maximum DC input current of 10 A an IGBT with <2 V V_CE has lower losses (about 20 W) than a MOSFET with 0.5 &Omega; R_DSon (about 50 W). And even at only 5 A the IGBT is better with 10 W vs. 12.5 W.
 
 Because we expect lower input voltages with only some solar cells attached the booster will see high duty cycles to boost the input voltage to the working voltage. This means the conduction losses are more important than switching losses (i.e. turn-off losses at the IGBT).
 
