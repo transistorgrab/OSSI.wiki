@@ -286,4 +286,11 @@ The first implementation will be done using relays from Tyco (Part.No. 1461402-6
 
 ## AC EMI Filter
 
+The AC EMI filter blocks the higher frequencies that occur due to the functional principle of an inverter.
+The AC EMI filter must let pass the grid frequency of maximum 60 Hz and block sufficiently all higher frequencies to prevent disturbances e.g. of radio operation or broadcast receivers.
+
+Inductors used in the filter must have an current rating of at least 10 A.
+Capacitors used in the filter must have an voltage rating of at least 410 V (240 V×1.2×√(2)=407 V). 
+
+
 [1]: https://github.com/transistorgrab/OSSI/wiki/The-Requirements
