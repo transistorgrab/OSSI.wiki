@@ -35,7 +35,7 @@ ID |Description
 ---|---
 FDR-001 | If through hole resistors are in use at least 1 mm straight wire length to the component body must be maintained. This reduces stress to the component when bending the wires during manufacturing. For standard sized resistors (0.25 W power rating) this means the minimum distance between the pins (center of hole) should be no less than 10 mm.
 FDR-002 | For through hole components in solid copper planes additional thermal vias close to the pin are required to provide good heat transfer for good wave soldering results. 
- |
+FDR-003 | 
 
 ## PCB Layout Design Rules
 
@@ -45,4 +45,4 @@ LDR-001 | Similar through-hole devices should be placed in the same orientation 
 LDR-002 | Areas with high voltage potentials should always be oriented horizontally to each other due to possible shorts when condensation occurs. 
 LDR-003 | Through-hole devices with many pins in a row should be placed parallel to the flow direction (orthogonally to the solder wave) or at maximum with a 45° angle to it to prevent shorts during wave soldering.
 LDR-004 | If not provided in the footprint according to FDR-002 provide thermal vias on through hole component pins in soldid copper planes.
-LDR-005 |
+LDR-005 | 
