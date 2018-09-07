@@ -15,7 +15,7 @@ SDR-006 | References on devices must be placed below or on the right side of the
 SDR-007 | If there are circuits where the tolerance of the parts is relevant for the performance of the circuit (e.g. filters or supervisor circuits) the tolerance must be displayed in the schematic for the respective part. <br /> **Rationale:** this makes it easier in reviews or redesigns to spot the parts where special care must be taken to ensure the correct behaviour of the circuit.
 SDR-008 | Mechanical parts like holes for mounting or standoffs must be provided in the schematic. PCB design elements like fiducial marks (needed for automated manufacturing) must be provided in the schematic. It is not allowed to place them only in the PCB data. **Rationale**: The schematic allows to add comments on those parts and also to connect them to a net, which may be necessary to ensure proper isolation coordination.
 SDR-009 | When drawing connections in the schematic aim for a low number of wires crossing each other. Crossing wires make a schematic harder to read and may be mistaken as a intended connection.
-SDR-010 | When there are components that are placed in the schematic but should not be mounted on the PCB they must contain a Field 'NoMount'. The value of this field must be set to 'n.m.' and made visible in the schematic. **Rationale**: This allows for providing mounting space for optional components that are not needed immediately. Also when exporting the Partlist this provides the information what parts must be ordered.
+SDR-010 | When there are components that are placed in the schematic but should not be mounted on the PCB they must contain a Field 'NoMount'. The value of this field must be set to 'n.m.' and made visible in the schematic. (This can also be achieved when the schematic editor supports a similar attribute to components.)<br />**Rationale**: This allows for providing mounting space for optional components that are not needed immediately. Also when exporting the Partlist this provides the information what parts must be ordered.
 SDR-011 |
 
 ## Components Library Design Rules
@@ -34,7 +34,8 @@ CDR-007 | On components with more than 2 pins the pin numbers must be displayed 
 ID |Description
 ---|---
 FDR-001 | If through hole resistors are in use at least 1 mm straight wire length to the component body must be maintained. This reduces stress to the component when bending the wires during manufacturing. For standard sized resistors (0.25 W power rating) this means the minimum distance between the pins (center of hole) should be no less than 10 mm.
- | 
+FDR-002 | For through hole components in solid copper planes additional thermal vias close to the pin are required to provide good heat transfer for good wave soldering results. 
+ |
 
 ## PCB Layout Design Rules
 
@@ -43,4 +44,5 @@ ID |Description
 LDR-001 | Similar through-hole devices should be placed in the same orientation whenever possible. <br />**Example:** Big electrolyte capacitors should all have their polarity marking pointing in the same direction to prevent errors when mounting them on the board. A wrong mounted device is therefore much easier to spot and helps preventing damages.
 LDR-002 | Areas with high voltage potentials should always be oriented horizontally to each other due to possible shorts when condensation occurs. 
 LDR-003 | Through-hole devices with many pins in a row should be placed parallel to the flow direction (orthogonally to the solder wave) or at maximum with a 45° angle to it to prevent shorts during wave soldering.
-LDR-004 |
+LDR-004 | If not provided in the footprint according to FDR-002 provide thermal vias on through hole component pins in soldid copper planes.
+LDR-005 |
