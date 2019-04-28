@@ -170,6 +170,7 @@ To limit the need for regulators capable of high input voltages the DC input vol
 An under-voltage lockout that disables all dependent circuitry will be generated at 13 V.
 All connected circuitry must be able to operate safely within this voltage range.
 
+### VIPer16
 ST produces the [VIPer16 device](http://www.st.com/web/catalog/sense_power/FM142/CL1454/SC432/SS1635/PF219981) that may be able to provide the needed power. This device has an adjustable output voltage from 3.3 V up and an output current limit of 0.38 A.This means with 15 V output voltage this device can deliver maximum 5.7 W. Also the starting voltage of the device is typically 50 V, which may be too high regarding the startup voltage of the inverter.
 
 Before a decision for a specific part is possible the necessary power needs to be estimated.
@@ -179,6 +180,18 @@ Main power drains:
 - AC relays (1 W)
 - DC booster stage (0.1 W)
 - main controller with analog input circuitry (90 mW: controller: max. 25 mA@3.3 V + 8 analog channels × max. 1 mW)
+
+### UC2845A
+
+A better alternative may be the [UC2845A](http://www.ti.com/product/UC2845A) from Texas Instruments.
+The TI Webench tool states that the device can provide +15V output voltage from input voltages from 18 V to 600 V.
+
+The device has an undervoltage lockout function that will activate the device when a voltage of >8.4 V is applied to its VCC pin. When the supply voltage drops below 7.6 V the device will shut down.
+
+The operation frequency is set by a resistor/capacitor combination (Rt/Ct). With arbitrary chosen 250 kHz and a capacitance of 1 nF we get: Rt = 1.72÷(250000×1*10^(−9)) = 6880 Ω. The next value in the E series is 6800 Ω.
+With this value we will get a frequency of f = 1.72÷(6800×1*10^(−9)) ≈ 253 kHz.
+
+
 
 ## Electronics supply
 
