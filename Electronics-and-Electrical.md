@@ -188,10 +188,28 @@ The TI Webench tool states that the device can provide +15V output voltage from 
 
 The device has an undervoltage lockout function that will activate the device when a voltage of >8.4 V is applied to its VCC pin. When the supply voltage drops below 7.6 V the device will shut down.
 
-The operation frequency is set by a resistor/capacitor combination (Rt/Ct). With arbitrary chosen 250 kHz and a capacitance of 1 nF we get: Rt = 1.72÷(250000×1*10^(−9)) = 6880 Ω. The next value in the E series is 6800 Ω.
-With this value we will get a frequency of f = 1.72÷(6800×1*10^(−9)) ≈ 253 kHz.
+The VCC pin is internally clamped to 34 V. It can be connected to high voltage provided a resistor is connected in series to the supply.
+The resistor value is calculated _R_vcc(max)=(V_in(max)−V_cc(max)÷(I_vcc+(Q_g×f_sw))_. (For _f_sw_ and _Q_g_ see below).
 
+#### Startup Voltage
 
+_R_vcc(max)_=(600V−30V)÷(0.025A+(6.1nC×253kHz)) ≈ <u>21.5 kΩ</u>.
+
+At 600 V this results in 570 V drop over the resistor. At 25 mA this means 14.25 W losses. Not only does this produce a lot of heat it also lowers the efficiency of the inverter. So this is definitely not a solution for the normal operation and only feasible for startup. After startup we can supply the controller from its generated +15 V voltage.
+
+So we need to disable the startup voltage after the controller runs to prevent excessive heat. A resistor that can reliably "burn" 14.25 W is a mechanically big device. A better solution for this challenge is to use a power transistor with a heat sink. This approach also provides always the optimum supply voltage for the controller regardless of the actual value of the input voltage.
+
+#### Operation Frequency 
+
+The operation frequency is set by a resistor/capacitor combination (Rt/Ct). With arbitrary chosen 250 kHz and a capacitance of 1 nF we get:
+
+_Rt_ = 1.72÷(250000×1*10^(−9)) = <u>6880 Ω</u>.
+
+The next value in the E series is 6800 Ω. With this value we will get a frequency of _f_ = 1.72÷(6800×1*10^(−9)) ≈ <u>253 kHz</u>.
+
+#### Switching Transistor
+
+The switching transistor must be able to operate up to 600 V. A possible candidate is the AOD1N60 from Alpha&Omega Semiconductors. It can carry 1.3 A and has a low gate charge of typically 6.1 nC.
 
 ## Electronics supply
 
