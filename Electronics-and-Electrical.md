@@ -199,6 +199,14 @@ At 600 V this results in 570 V drop over the resistor. At 25 mA this means
 
 So we need to disable the startup voltage after the controller runs to prevent excessive heat. A resistor that can reliably "burn" 14.25 W is a mechanically big device. A better solution for this challenge is to use a power transistor with a heat sink. This approach also provides always the optimum supply voltage for the controller regardless of the actual value of the input voltage.
 
+The maximum operating current of the PWM controller is 17 mA. These 17 mA reduce the power requirement for the series resistance to (600V−15V)*0.017A≈ 10 W.
+
+We can use the same transistor (N-channel MOSFET AOD1N60) that is planned for the switching circuit for this linear regulating circuit too. The high side "pull-up" to the gate needs to be designed in a safe way. This means we need to take the same approach like in the measuring circuit: 4 resistors in series, so that a short over one resistor does not cause a too high voltage/current at our low-voltage rail.
+
+A 15 V Zener diode on the source will drive the base of a NPN transistor. The emmitter of the NPN is connected to ground. The collector of the NPN transistor is connected to the gate of the MOSFET and will pull it down when the voltage on the source gets high enough.
+
+To switch the linear regulator circuit off a diode will be connected from +15V to the base of the NPN. A second diode will be connected in series to the Zener diode to prevent current flowing in undesired paths.
+
 #### Operation Frequency 
 
 The operation frequency is set by a resistor/capacitor combination (Rt/Ct). With arbitrary chosen 250 kHz and a capacitance of 1 nF we get:
