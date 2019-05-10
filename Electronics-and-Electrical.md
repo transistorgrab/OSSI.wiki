@@ -215,6 +215,19 @@ _Rt_ = 1.72÷(250000×1*10^(−9)) = <u>6880 Ω</u>.
 
 The next value in the E series is 6800 Ω. With this value we will get a frequency of _f_ = 1.72÷(6800×1*10^(−9)) ≈ <u>253 kHz</u>.
 
+#### Current Sensing
+
+The current is calculated with _I_sense=1V÷R_sense_ .
+
+If we provide 15V/1A on the output of the power supply we need approximately 1A at 18 V on the input. (With rising input voltage this value drops.)
+
+Therefore, we set the current limit to 2.5 A (maximum duty cycle is 50%). This results in a sense resistor of _R_sense_=1V÷2.5A=<u>0.4 Ω</u>. The relatively high detection voltage of 1V requires bigger packages for the resistors. The MELF package provides the required power rating. Three resistors with 1Ω, 1Ω and 2Ω connected in parallel result in the required value of 0.4 Ω.
+
+#### Output Voltage Feedback Divider
+
+Because we do not need an isolated output of the power supply we can directly use the output voltage for feedback with a voltage divider. The internal voltage reference is 2.5 V. To get 15 V output voltage we define the lower resistor value with 10 kΩ. This results in the upper resistor value of _R_upper_=(15V÷2.5V−1)×10kΩ=<u>50 kΩ</u>.
+
+
 #### Switching Transistor
 
 The switching transistor must be able to operate up to 600 V. A possible candidate is the AOD1N60 from Alpha&Omega Semiconductors. It can carry 1.3 A and has a low gate charge of typically 6.1 nC.
