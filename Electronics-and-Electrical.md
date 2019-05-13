@@ -227,6 +227,16 @@ Therefore, we set the current limit to 2.5 A (maximum duty cycle is 50%). This
 
 Because we do not need an isolated output of the power supply we can directly use the output voltage for feedback with a voltage divider. The internal voltage reference is 2.5 V. To get 15 V output voltage we define the lower resistor value with 10 kΩ. This results in the upper resistor value of _R_upper_=(15V÷2.5V−1)×10kΩ=<u>50 kΩ</u>.
 
+#### Transformer
+
+It seems no catalogue part is available readily for this power supply design. So we must dig deeper how to define the transformer for our power supply.
+
+As a start we can use [a guide by Rohm Semiconductors](https://micro.rohm.com/en/techweb/knowledge/acdc/acdc_pwm/acdc_pwm01/940/).
+
+The design guide from TI for the PWM Controller gives us the required minimum primary inductance with _L_pm_≈ 60 µH.
+
+Since our requirement is less than 30 W output power we can go with a EI25/EE25 transformer core (good up to 30 W).
+With the formulas from the Rohm paper we need to design with 3.3 A peak input current and 4 A peak output current.
 
 #### Switching Transistor
 
