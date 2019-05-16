@@ -235,12 +235,27 @@ As a start we can use [a guide by Rohm Semiconductors](https://micro.rohm.com/en
 
 The design guide from TI for the PWM Controller gives us the required minimum primary inductance with _L_pm_≈ 60 µH.
 
-Since our requirement is less than 30 W output power we can go with a EI25/EE25 transformer core (good up to 30 W).
+Since our requirement is less than 30 W output power we can go with a EI25/EE25 transformer core (good up to 30 W according to the Rohm paper). For the following calculations we take a E25/13/7 core from TDK.
+
 With the formulas from the Rohm paper we need to design with 3.3 A peak input current and 4 A peak output current.
+
+Because of the chosen switching frequency of ≈250 kHz we need a N87 material (TDK terminology). A core with an air gap is required because of the flyback topology where a DC current may flow through the primary winding in continuous mode. So we design with a 0.1 mm air gap transformer.
+
+The formulas from the TI datasheet and the Rohm paper provide us with a required primary winding of 11…15 turns.
+
+The output voltage of 15 V vs. the minimum input voltage of 18 V define the turns ratio of _N_ps=V_in/V_out_ ≤1.2
+
+With 15 windings primary this results in 12.5=13 windings secondary. The resulting turns ratio is therefore 1.15.
+
+The required wire for the turns needs a minimum diameter of 0.5 mm (AWG24) for low enough losses and low temperature rise. However, datasheets show that at least AWG21 (∅ 0.72 mm) is required for 1.2 A to stay within the recommended current rating of the wire for transformers.
+
+The wires need a double insulation to prevent short between primary and secondary windings. Especially at high input voltages this could lead to destruction and possible harm to the operator.
+
+For small board space a vertical transformer body will be used.
 
 #### Switching Transistor
 
-The switching transistor must be able to operate up to 600 V. A possible candidate is the AOD1N60 from Alpha&Omega Semiconductors. It can carry 1.3 A and has a low gate charge of typically 6.1 nC.
+The switching transistor must be able to operate up to 600 V. A possible candidate is the AOD1N60 from Alpha&Omega Semiconductors. It has as Drain Source voltage rating of 700 V, can carry 1.3 A and has a low gate charge of typically 6.1 nC. There are also AOD*2*N60 or AOD*3*N60 available with higher current ratings if necessary.
 
 ## Electronics supply
 
