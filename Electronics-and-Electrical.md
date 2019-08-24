@@ -253,6 +253,8 @@ The wires need a double insulation to prevent short between primary and secondar
 
 For small board space a vertical transformer body will be used.
 
+The transformer windings will be connected in such a way to the footprint that an accidental wrong placement will not connect the windings on the wrong side. I.e. for a given footprint with 5 pins on each side: on the primary side pins 1 and 5 will be used, on the secondary side pin 7 and 9.
+
 #### Switching Transistor
 
 The switching transistor must be able to operate up to 600 V. A possible candidate is the AOD1N60 from Alpha&Omega Semiconductors. It has as Drain Source voltage rating of 700 V, can carry 1.3 A and has a low gate charge of typically 6.1 nC. There are also AOD*2*N60 or AOD*3*N60 available with higher current ratings if necessary.
