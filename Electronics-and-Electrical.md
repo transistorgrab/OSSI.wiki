@@ -288,15 +288,26 @@ This means the power supply for them must be designed to withstand 600 V with 
 The first design decision is that both high side supplies are powered by a single transformer with one primary and two secondary windings.
 The transformer size chosen for the [Rail Voltage Supply](##rail-voltage-supply) provides a package that has 5.08 mm pin spacing. With 5 Pins in a row we can use the first 2 pins for one supply, leave one pin open and use the last 2 pins for the second supply.
 
-The transformer is driven by a MOSFET half-bridge. The challenge with this is, that MOSFETs can be activated by parasitic effects in this configuration. Therefore the MOSFETs used in this case must be evaluated with a simulation to prevent a short circuit of the +15 V power rail, which in turn would prevent the operation of the inverter.
+The transformer is driven by a MOSFET half-bridge. The challenge with this is, that MOSFETs can be activated by parasitic effects in this configuration. Therefore the MOSFETs used in this case must be evaluated with a simulation to prevent a short circuit of the +15&#8239;V power rail, which in turn would prevent the operation of the inverter.
 
-The chosen MOSFETs for the driving stage are SQ2318AES from Vishay.
+The chosen MOSFETs for the driving stage are SQ2318AES from Vishay. During commutation (high side MOSFET goes off, low side MOSFET is not active yet and vice versa) the body diode of the MOSFET must carry some current. The SQ2318AES is rated with 3.8&#8239;A continous diode current, which is more than enough for this application.
+
+The MOSFETs are driven by a half-bridge driver from TI: LM5104.
+
+The input frequency to the LM5104 is 100 kHz with a duty cycle of 50%. Simulation shows that with a 4.84&#8239;µs pulse width the half-bridge circuit performs fine. This means the turn-on delay needs to be (5−4.84)µs=_160&#8239;ns_. This delay is set with **R_T** which then needs a value of **68&#8239;kΩ**.
 
 ### Transformer
 
 The transformer body is the same as for the Rail Voltage Supply. Therefore we can use the same formulas for the calculation of the required windings.
 
-The primary inductance was simulated with 600&#8239;µH.
+The primary inductance was simulated with 600&#8239;µH. The E25 core with 0.1&#8239;mm air gap has an AL value of 489.
+
+With the formula N=sqrt((L×10<sup>9</sup>)/AL) we get _N_=sqrt((600&#8239;µH×10<sup>9</sup>)/489&#8239;H)=_35_.
+We need a winding ratio of 2.5 to get a high enough output voltage. This gives us 35×2.5=87.5≈_88_ windings. With 2&#8239;W maximum output power at 15&#8239;V the required output current is about 2&#8239;W/15&#8239;V≈_133&#8239;mA_ we can go with a wire width of 0.32&#8239;mm (AWG28) (0.08&#8239;mm²). This requires 88×0.1&#8239;mm²=8.8&#8239;mm² core opening. The E25 provides a 62&#8239;mm² window for windings. Two secondary windings need about 18&#8239;mm².
+
+The primary which requires a higher current rating needs 2 parallel strands of 0.40&#8239;mm(AWG26) (due to the switching frequency of 100 kHz). This gives us 2×(0.128&#8239;mm²×35)≈_9&#8239;mm²_ of needed space for the windings.
+
+Does this all fit onto the chosen E25 core? 62&#8239;mm²−9&#8239;mm²−18&#8239;mm²=_35&#8239;mm²_. So we have enough room to fit our windings onto the chosen transformer size. Great. :)
 
 # DC Stage
 
