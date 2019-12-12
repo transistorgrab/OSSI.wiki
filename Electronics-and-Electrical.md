@@ -164,7 +164,7 @@ For a maximum output voltage of 240 VAC a DC link voltage of at least 340 VD
 Therefore after the boost stage the available power left is 80 W. The electronics and power electronics will probably need about 5 W. Then 75 W are left. If the inverter bridge has an efficiency of 96 % or better then only approximately 72 W are available at the AC output. This may be enough to supply low power devices like radio or battery chargers.
 *It stands to discussion if the requirement of 15 V lowest DC input voltage is achievable with a reasonable design effort.* (os-si-man, 2015-03-22)
 
-## Rail voltage supply
+## Rail Voltage Supply
 
 To limit the need for regulators capable of high input voltages the DC input voltage of the inverter will be regulated to a rail voltage of 15 V because the required startup voltage of the inverter is defined at 15 V. Also IGBT gates are commonly driven with 15 V so this voltage will be directly used for this purpose too.
 An under-voltage lockout that disables all dependent circuitry will be generated at 13 V.
@@ -279,6 +279,23 @@ For a linear power supply this would mean a power dissipation of about (15 - 3.3
 The efficiency is really low. But the losses are also small so a linear power supply would be the preferred choice because of the low cost of it and the robustness and the low risk of EMI emissions. A LM317 or similar will be used.
 
 A step down converter would be much more complex, more expensive and yield more risk of EMI emissions.
+
+## High Side Inverter Switch supply
+
+The high side switches of the voltage inverter need a galvanically isolated power supply. The switches operate at about 400 V typically but up to 600 V according to the requirements.
+This means the power supply for them must be designed to withstand 600 V with functional isolation which means ≈3 mm creepage distance between the different potentials (Low Side/electronics voltage and both high side potentials).
+
+The first design decision is that both high side supplies are powered by a single transformer with one primary and two secondary windings.
+The transformer size chosen for the [Rail Voltage Supply](##rail-voltage-supply) provides a package that has 5.08 mm pin spacing. With 5 Pins in a row we can use the first 2 pins for one supply, leave one pin open and use the last 2 pins for the second supply.
+
+The transformer is driven by a MOSFET half-bridge. The challenge with this is, that MOSFETs can be activated by parasitic effects in this configuration. Therefore the MOSFETs used in this case must be evaluated with a simulation to prevent a short circuit of the +15 V power rail, which in turn would prevent the operation of the inverter.
+
+The chosen MOSFETs for the driving stage are SQ2318AES from Vishay.
+
+### Transformer
+The transformer body is the same as for the Rail Voltage Supply. Therefore we can use the same formulas for the calculation of the required windings.
+
+The primary inductance was simulated with 600 µH.
 
 # DC Stage
 
