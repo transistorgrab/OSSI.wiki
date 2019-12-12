@@ -286,7 +286,7 @@ The high side switches of the voltage inverter need a galvanically isolated powe
 This means the power supply for them must be designed to withstand 600 V with functional isolation which means ≈3 mm creepage distance between the different potentials (Low Side/electronics voltage and both high side potentials).
 
 The first design decision is that both high side supplies are powered by a single transformer with one primary and two secondary windings.
-The transformer size chosen for the [Rail Voltage Supply](## Rail Voltage Supply) provides a package that has 5.08 mm pin spacing. With 5 Pins in a row we can use the first 2 pins for one supply, leave one pin open and use the last 2 pins for the second supply.
+The transformer size chosen for the [Rail Voltage Supply](##Rail Voltage Supply) provides a package that has 5.08 mm pin spacing. With 5 Pins in a row we can use the first 2 pins for one supply, leave one pin open and use the last 2 pins for the second supply.
 
 The transformer is driven by a MOSFET half-bridge. The challenge with this is, that MOSFETs can be activated by parasitic effects in this configuration. Therefore the MOSFETs used in this case must be evaluated with a simulation to prevent a short circuit of the +15 V power rail, which in turn would prevent the operation of the inverter.
 
