@@ -176,7 +176,7 @@ ST produces the [VIPer16 device](http://www.st.com/web/catalog/sense_power/FM142
 Before a decision for a specific part is possible the necessary power needs to be estimated.
 
 Main power drains:
-- AC bridge (?? W)
+- AC bridge (≈ 4 W max.)
 - AC relays (1 W)
 - DC booster stage (0.1 W)
 - main controller with analog input circuitry (90 mW: controller: max. 25 mA@3.3 V + 8 analog channels × max. 1 mW)
@@ -189,17 +189,18 @@ The TI Webench tool states that the device can provide +15V output voltage from 
 The device has an undervoltage lockout function that will activate the device when a voltage of >8.4 V is applied to its VCC pin. When the supply voltage drops below 7.6 V the device will shut down.
 
 The VCC pin is internally clamped to 34 V. It can be connected to high voltage provided a resistor is connected in series to the supply.
-The resistor value is calculated _R_vcc(max)=(V_in(max)−V_cc(max)÷(I_vcc+(Q_g×f_sw))_. (For _f_sw_ and _Q_g_ see below).
+
+The resistor value is calculated _R_vcc(max)_ = (_V_in(max)_ − _V_cc(max)_ ÷ (_I_vcc_ + (_Q_g_ × _f_sw_))_. (For _f_sw_ and _Q_g_ see below).
 
 #### Startup Voltage
 
-_R_vcc(max)_=(600V−30V)÷(0.025A+(6.1nC×253kHz)) ≈ <u>21.5 kΩ</u>.
+_R_vcc(max)_ = (600V − 30V) ÷ (0.025A + (6.1nC × 253kHz)) ≈ <u>21.5 kΩ</u>.
 
 At 600 V this results in 570 V drop over the resistor. At 25 mA this means 14.25 W losses. Not only does this produce a lot of heat it also lowers the efficiency of the inverter. So this is definitely not a solution for the normal operation and only feasible for startup. After startup we can supply the controller from its generated +15 V voltage.
 
 So we need to disable the startup voltage after the controller runs to prevent excessive heat. A resistor that can reliably "burn" 14.25 W is a mechanically big device. A better solution for this challenge is to use a power transistor with a heat sink. This approach also provides always the optimum supply voltage for the controller regardless of the actual value of the input voltage.
 
-The maximum operating current of the PWM controller is 17 mA. These 17 mA reduce the power requirement for the series resistance to (600V−15V)*0.017A≈ 10 W.
+The maximum operating current of the PWM controller is 17 mA. These 17 mA reduce the power requirement for the series resistance to (600V − 15V) × 0.017A ≈ <u>10 W</u>.
 
 We can use the same transistor (N-channel MOSFET AOD1N60) that is planned for the switching circuit for this linear regulating circuit too. The high side "pull-up" to the gate needs to be designed in a safe way. This means we need to take the same approach like in the measuring circuit: 4 resistors in series, so that a short over one resistor does not cause a too high voltage/current at our low-voltage rail.
 
@@ -211,9 +212,9 @@ To switch the linear regulator circuit off a diode will be connected from +15V t
 
 The operation frequency is set by a resistor/capacitor combination (Rt/Ct). With arbitrary chosen 250 kHz and a capacitance of 1 nF we get:
 
-_Rt_ = 1.72÷(250000×1*10^(−9)) = <u>6880 Ω</u>.
+_Rt_ = 1.72 ÷ (250000 × 1 × 10^(−9)) = <u>6880 Ω</u>.
 
-The next value in the E series is 6800 Ω. With this value we will get a frequency of _f_ = 1.72÷(6800×1*10^(−9)) ≈ <u>253 kHz</u>.
+The next value in the E series is 6800 Ω. With this value we will get a frequency of _f_ = 1.72 ÷ (6800 × 1*10^(−9)) ≈ <u>253 kHz</u>.
 
 #### Current Sensing
 
@@ -225,7 +226,7 @@ Therefore, we set the current limit to 2.5 A (maximum duty cycle is 50%). This
 
 #### Output Voltage Feedback Divider
 
-Because we do not need an isolated output of the power supply we can directly use the output voltage for feedback with a voltage divider. The internal voltage reference is 2.5 V. To get 15 V output voltage we define the lower resistor value with 10 kΩ. This results in the upper resistor value of _R_upper_=(15V÷2.5V−1)×10kΩ=<u>50 kΩ</u>.
+Because we do not need an isolated output of the power supply we can directly use the output voltage for feedback with a voltage divider. The internal voltage reference is 2.5 V. To get 15 V output voltage we define the lower resistor value with 10 kΩ. This results in the upper resistor value of _R_upper_ = (15 V ÷ 2.5 V − 1) × 10 kΩ = <u>50 kΩ</u>.
 
 #### Transformer
 
@@ -233,7 +234,7 @@ It seems no catalogue part is available readily for this power supply design. So
 
 As a start we can use [a guide by Rohm Semiconductors](https://micro.rohm.com/en/techweb/knowledge/acdc/acdc_pwm/acdc_pwm01/940/).
 
-The design guide from TI for the PWM Controller gives us the required minimum primary inductance with _L_pm_≈ 60 µH.
+The design guide from TI for the PWM Controller gives us the required minimum primary inductance with _L_pm_ ≈ <u>60 µH</u>.
 
 Since our requirement is less than 30 W output power we can go with a EI25/EE25 transformer core (good up to 30 W according to the Rohm paper). For the following calculations we take a E25/13/7 core from TDK.
 
@@ -243,13 +244,17 @@ Because of the chosen switching frequency of ≈250 kHz we need a N87 material
 
 The formulas from the TI datasheet and the Rohm paper provide us with a required primary winding of 11…15 turns.
 
-The output voltage of 15 V vs. the minimum input voltage of 18 V define the turns ratio of _N_ps=V_in/V_out_ ≤1.2
+The output voltage of 15 V vs. the minimum input voltage of 18 V define the turns ratio of _N_ps_ = _V_in_ ÷ _V_out_ ≤ 1.2
 
-With 15 windings primary this results in 12.5=13 windings secondary. The resulting turns ratio is therefore 1.15.
+With 15 windings primary this results in 12.5 = 13 windings secondary. The resulting turns ratio is therefore 1.15.
 
 The required wire for the turns needs a minimum diameter of 0.5 mm (AWG24) for low enough losses and low temperature rise. However, datasheets show that at least AWG21 (∅ 0.72 mm) is required for 1.2 A to stay within the recommended current rating of the wire for transformers.
 
-However, the high switching frequency of 250&#8239;kHz causes a skin effect in the wire(see [Wire Sizes @ Powerstream.com](https://www.powerstream.com/Wire_Size.htm)). Therefore, we must use multiple strands of AWG30 wire to use the whole copper cross section. AWG30 provides 0.0507&#8239;mm² cross section. AWG21 provides 0.412&#8239;mm².
+However, the high switching frequency of 250&#8239;kHz causes a skin effect in the wire (see [Wire Sizes @ Powerstream.com](https://www.powerstream.com/Wire_Size.htm)). Therefore, we must use multiple strands of AWG30 wire to use the whole copper cross section. AWG30 provides 0.0507&#8239;mm² cross section. AWG21 provides 0.412&#8239;mm².
+
+Going from there: _N_ = _A_AWG21_ ÷ _A_AWG30_ = 0.412&#8239;mm² ÷ 0.0507&#8239;mm² = 8,126 ≈ <u>8</u>
+
+So we need to make the primary and secondary windings with 8 strands of AWG30 wire to achieve the current rating for the given switching frequency.
 
 The wires need a double insulation to prevent short between primary and secondary windings. Especially at high input voltages this could lead to destruction and possible harm to the operator.
 
@@ -277,7 +282,7 @@ The main controller requires a single supply voltage of 3.3 V. For the main co
 
 The main controller datasheet states a maximum current consumption of less than 25 mA.
 
-For a linear power supply this would mean a power dissipation of about (15 - 3.3) V * 25 mA= 11.7 V * 25 mA = 292,5 mW. The efficiency would be (3.3 V)/(15 V)= 22%.
+For a linear power supply this would mean a power dissipation of about (15 − 3.3) V * 25 mA= 11.7 V * 25 mA = <u>292,5 mW</u>. The efficiency would be (3.3 V) ÷ (15 V) = 22%.
 The efficiency is really low. But the losses are also small so a linear power supply would be the preferred choice because of the low cost of it and the robustness and the low risk of EMI emissions. A LM317 or similar will be used.
 
 A step down converter would be much more complex, more expensive and yield more risk of EMI emissions.
@@ -296,7 +301,7 @@ The chosen MOSFETs for the driving stage are SQ2318AES from Vishay. During commu
 
 The MOSFETs are driven by a half-bridge driver from TI: LM5104.
 
-The input frequency to the LM5104 is 100 kHz with a duty cycle of 50%. Simulation shows that with a 4.84&#8239;µs pulse width the half-bridge circuit performs fine. This means the turn-on delay needs to be (5−4.84)µs=_160&#8239;ns_. This delay is set with **R_T** which then needs a value of **68&#8239;kΩ**.
+The input frequency to the LM5104 is 100 kHz with a duty cycle of 50%. Simulation shows that with a 4.84&#8239;µs pulse width the half-bridge circuit performs fine. This means the turn-on delay needs to be (5 − 4.84)µs = <u>160&#8239;ns</u>. This delay is set with **R_T** which then needs a value of **68&#8239;kΩ**.
 
 ### Transformer
 
@@ -304,20 +309,70 @@ The transformer body is the same as for the Rail Voltage Supply. Therefore we ca
 
 The primary inductance was simulated with 600&#8239;µH. The E25 core with 0.1&#8239;mm air gap has an AL value of 489.
 
-With the formula N=sqrt((L×10<sup>9</sup>)÷AL) we get _N_=sqrt((600&#8239;µH×10<sup>9</sup>)÷489&#8239;H)=_35_.
-We need a winding ratio of 2.5 to get a high enough output voltage. This gives us 35×2.5=87.5≈_88_ windings. With 2&#8239;W maximum output power at 15&#8239;V the required output current is about 2&#8239;W÷15&#8239;V≈ _133&#8239;mA_ we can go with a wire width of 0.32&#8239;mm (AWG28) (0.08&#8239;mm²). This requires 88×0.1&#8239;mm²=8.8&#8239;mm² core opening. The E25 provides a 62&#8239;mm² window for windings. Two secondary windings need about 18&#8239;mm².
+With the formula _N_ = √((_L_ × 10<sup>9</sup>) ÷ AL) we get _N_ = √((600&#8239;µH × 10<sup>9</sup>) ÷ 489&#8239;H) = <u>35</u>.
 
-The primary which requires a higher current rating needs 2 parallel strands of 0.40&#8239;mm(AWG26) (due to the switching frequency of 100 kHz). This gives us 2×(0.128&#8239;mm²×35)≈_9&#8239;mm²_ of needed space for the windings.
+We need a winding ratio of 2.5 to get a high enough output voltage. This gives us 35 × 2.5 = 87.5 ≈ <u>88</u> windings.
 
-Does this all fit onto the chosen E25 core? 62&#8239;mm²−9&#8239;mm²−18&#8239;mm²=_35&#8239;mm²_. So we have enough room to fit our windings onto the chosen transformer size. Great. :)
+With 2&#8239;W maximum output power at 15&#8239;V the required output current is about 2&#8239;W ÷ 15&#8239;V ≈ <u>133&#8239;mA</u>. We can go with a wire width of 0.32&#8239;mm (AWG28) (0.08&#8239;mm²). This requires 88 × 0.1&#8239;mm² = <u>8.8&#8239;mm²</u> core opening. The E25 provides a 62&#8239;mm² window for windings. Two secondary windings need about 18&#8239;mm².
+
+The primary which requires a higher current rating needs 2 parallel strands of 0.40&#8239;mm (AWG26) (due to the switching frequency of 100 kHz). This gives us 2 × (0.128&#8239;mm² × 35) ≈ <u>9&#8239;mm²</u> of needed space for the windings.
+
+Does this all fit onto the chosen E25 core? 62&#8239;mm² − 9&#8239;mm² − 18&#8239;mm² = <u>35&#8239;mm²</u>. So we have enough room to fit our windings onto the chosen transformer size. Great. :)
 
 If we go with the same transformer but without air gap – since we can make sure we don't provide any DC across the primary coil – the required windings are much lower. For a N87 core due to 100 kHz switching frequency:
 
-For the primary coil: _Np_ = √((600&#8239;µH × 10<sup>9</sup>) ÷ 1850&#8239;H) = _18_
+For the primary coil: _Np_ = √((600&#8239;µH × 10<sup>9</sup>) ÷ 1850&#8239;H) = <u>18</u>
 
-For the secondary coils: **Ns** = 2.5 × Np = 2.5 × 18 = <u>45</u>
+For the secondary coils: _Ns_ = 2.5 × _Np_ = 2.5 × 18 = <u>45</u>
 
 Therefore we need even less space for the windings, E25 core is the transformer we use.
+
+If we are going to use the same wire as for the first transformer (AWG30) we can reduce the number of different types of wire.
+
+This would mean: <br />
+Replace secondary windings AWG28 (0.080&#8239;mm²) with _A_AWG28_ ÷ _A_AWG30_ = 0.08&#8239;mm² ÷ 0.0507&#8239;mm² = 1.58 ≈ <u>2</u> strands of AWG30 wire.<br />
+Replace primary winding 2 × AWG26 (2 × 0.128&#8239;mm²) with 2 × (_A_AWG26_ ÷ _A_AWG30_) = 2 × (0.128&#8239;mm² ÷ 0.0507&#8239;mm²) = 5.05 ≈ <u>5</u> strands of AWG30 wire.
+
+For the E25 core the wire lengths could be estimated as follows:
+
+The bobbin is 9.4 mm wide for the most inner layer, the most outer layer can be 17.4 mm wide.<br />
+If we want the primary and secondary windings beside each other (for the Rail Voltage supply) on the bobbin the maximum width of the winding can be about 7.5 mm.<br />
+The wire diameter of AWG30 is 0.254 mm.<br />
+⌊7.58&#8239;mm ÷ 0.254&#8239;mm⌋ = ⌊29.5⌋ = 29 wires that fit on each layer.
+
+For the Rail Voltage Supply transformer the required number of wires is:<br />
+15 windings primary with 5 strands = 45 wires. This results in 2 layers of wires.
+13 windings secondary with 2 strands = 26 wires. This results in 1 layer of wires.
+
+For the High Side Inverter Switch supply with a gap-less transformer the 3 windings side by side the available width for each winding goes down to 5 mm.<br />
+This gives us ⌊5&#8239;mm ÷ 0.254&#8239;mm⌋ = ⌊19.7⌋ = 19 wires that fit on each layer.
+
+18 windings primary with 5 strands = 36 wires. This results in 2 layers of wires.
+45 windings secondary with 2 strands = 90 wires. This results in 5 layers of wires for each secondary.
+
+Keep in mind that these calculations are only meant for an estimation of the required wire lengths. There might be practical considerations to deviate the actual wire layout from the schema above.
+
+So the lowest layer of wires has a lenght of about 4 × 9.4 mm.<br />
+The length of one side of the second layer is determined by the diameter of the wire. This length is: 9.4 mm + (2 × 0.254 mm) = 9.908 mm.<br />
+For the next layer this is analogous. So we can calculate the rough length for one whole coil as follows:
+_a_: inner length (9.4 mm)<br />
+_D_: wire diameter (0.254 mm)<br />
+_N_layer_: number of wires per layer<br />
+_layer_: number of calculated layer<br />
+
+first layer: _l_wire_n_ = _N_layer_ × 4 × _a_ 
+all higher layers: _l_wire_n_ = _N_layer_ × 4 × (_a_ + 2^(_layer_−1) × _D_)
+
+_L_ = _l_wire_1_ + _l_wire_1_ + … + _l_wire_n_ 
+
+So for our two transformers we get the following lenths:
+
+T1 primary:   <br />
+T1 secondary:
+
+T2 primary:
+T2 secondary 1:
+T2 secondary 2:
 
 # DC Stage
 
