@@ -327,6 +327,8 @@ For the secondary coils: _Ns_ = 2.5 × _Np_ = 2.5 × 18 = <u>45</u>
 
 Therefore we need even less space for the windings, E25 core is the transformer we use.
 
+## Transfomer Calculations (Wires)
+
 If we are going to use the same wire as for the first transformer (AWG30) we can reduce the number of different types of wire.
 
 This would mean: <br />
@@ -338,23 +340,26 @@ For the E25 core the wire lengths could be estimated as follows:
 The bobbin is 9.4 mm wide for the most inner layer, the most outer layer can be 17.4 mm wide.<br />
 If we want the primary and secondary windings beside each other (for the Rail Voltage supply) on the bobbin the maximum width of the winding can be about 7.5 mm.<br />
 The wire diameter of AWG30 is 0.254 mm.<br />
-⌊7.58&#8239;mm ÷ 0.254&#8239;mm⌋ = ⌊29.5⌋ = 29 wires that fit on each layer.
+⌊7.58&#8239;mm ÷ 0.254&#8239;mm⌋ = ⌊29.5⌋ = **29** wires that fit on each layer.
 
-For the Rail Voltage Supply transformer the required number of wires is:<br />
-15 windings primary with 5 strands = 45 wires. This results in 2 layers of wires.
-13 windings secondary with 2 strands = 26 wires. This results in 1 layer of wires.
+For the **Rail Voltage Supply transformer** the required number of wires is:<br />
+15 windings primary with 8 strands = 120 wires. This results in 5 layers of wires.<br />
+13 windings secondary with 8 strands = 104 wires. This results in 4 layers of wires.
 
 For the High Side Inverter Switch supply with a gap-less transformer the 3 windings side by side the available width for each winding goes down to 5 mm.<br />
 This gives us ⌊5&#8239;mm ÷ 0.254&#8239;mm⌋ = ⌊19.7⌋ = 19 wires that fit on each layer.
 
-18 windings primary with 5 strands = 36 wires. This results in 2 layers of wires.
+18 windings primary with 5 strands = 90 wires. This results in 5 layers of wires.
 45 windings secondary with 2 strands = 90 wires. This results in 5 layers of wires for each secondary.
 
 Keep in mind that these calculations are only meant for an estimation of the required wire lengths. There might be practical considerations to deviate the actual wire layout from the schema above.
 
 So the lowest layer of wires has a lenght of about 4 × 9.4 mm.<br />
 The length of one side of the second layer is determined by the diameter of the wire. This length is: 9.4 mm + (2 × 0.254 mm) = 9.908 mm.<br />
-For the next layer this is analogous. So we can calculate the rough length for one whole coil as follows:
+For the next layer this is analogous.
+
+So we can calculate the rough length for one whole coil as follows:
+
 _a_: inner length (9.4 mm)<br />
 _D_: wire diameter (0.254 mm)<br />
 _N_layer_: number of wires per layer<br />
@@ -363,16 +368,22 @@ _layer_: number of calculated layer<br />
 first layer: _l_wire_n_ = _N_layer_ × 4 × _a_ 
 all higher layers: _l_wire_n_ = _N_layer_ × 4 × (_a_ + 2^(_layer_−1) × _D_)
 
-_L_ = _l_wire_1_ + _l_wire_1_ + … + _l_wire_n_ 
+_L_ = _l_wire_1_ + _l_wire_2_ + … + _l_wire_n_ 
 
-So for our two transformers we get the following lenths:
+So for our two transformers we get the following lengths:
 
-T1 primary:   <br />
-T1 secondary:
+T1 primary:  6.33 m <br />
+T1 secondary: 4.77 m
 
-T2 primary:
-T2 secondary 1:
-T2 secondary 2:
+The required transformer cross section is (120+104) × 0.0507 mm² = 11.36 mm². This is less than the available 62 mm².
+
+T2 primary:  4.15 m<br />
+T2 secondary 1: 4.15 m<br />
+T2 secondary 2: 4.15 m<br />
+
+The required transformer cross section is 3 × (90 × 0.0507 mm²) = 13.64 mm². This is less than the available 62 mm².
+
+As a result for the required wire we need at least 23.55 m wire length. This does not include the length required for the connection to the tranformer terminals. But gives us an indication how much wire we need to buy.
 
 # DC Stage
 
