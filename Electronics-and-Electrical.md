@@ -315,7 +315,7 @@ If we go with the same transformer but without air gap – since we can make sur
 
 For the primary coil: _Np_ = √((600&#8239;µH × 10<sup>9</sup>) ÷ 1850&#8239;H) = _18_
 
-For the secondary coils: _Ns_ = 2.5 × Np = 2.5 × 18 = _45_
+For the secondary coils: **Ns** = 2.5 × Np = 2.5 × 18 = <u>45</u>
 
 Therefore we need even less space for the windings, E25 core is the transformer we use.
 
@@ -343,10 +343,10 @@ Therefore the booster circuit will be designed around an IGBT.
 Using LTspice as a simulation tool showed that not many manufacturer provided IGBT spice models work well with it. The only ones that could be used to simulate the driver circuit were from ON semiconductor. This does not necessarily mean the circuit will be designed with ON components. The actual IGBT will be chosen according to the current and voltage requirements.
 
 The driver circuit will in a first attempt be designed with discrete components. This is due to the price of integrated gate drivers. Also discrete components allow for more alternatives than a special component, which may be an advantage when sourcing is a problem. 
-With the current implementation with discrete MOSFET components the minimum active period of the IGBT is about 1.5 us. At 16 kHz this means the minimum PWM duty cycle is 2.4 % (even if the applied PWM is at 0.5 µs(0.8 %)). Also the turn-on delay is at about 0.5 us. The maximum PWM duty cycle is defined by the IGBT which needs a turn-off duration of at least 1 µs which at 16 kHz means the duty cycle must not exceed 97% for proper boost operation.
+With the current implementation with discrete MOSFET components the minimum active period of the IGBT is about 1.5 us. At 16 kHz this means the minimum PWM duty cycle is 2.4% (even if the applied PWM is at 0.5 µs(0.8%)). Also the turn-on delay is at about 0.5 us. The maximum PWM duty cycle is defined by the IGBT which needs a turn-off duration of at least 1 µs which at 16 kHz means the duty cycle must not exceed 97% for proper boost operation.
 The power consumption of the circuit is according to the simulation about 100 mW peak in continuous operation.
 
-The simulation of the booster circuit showed that the inductor for the boost converter needs a inductance of about 470 µH for low input voltages. ([The calculator on this site](http://www.daycounter.com/Calculators/Switching-Converter-Calculator2.phtml) reports ~400 µH, so this seems to be not too far off). The final inductor will need a inductance between 0.4 and 1.0 mH.
+The simulation of the booster circuit showed that the inductor for the boost converter needs a inductance of about 470 µH for low input voltages. ([The calculator on this site](http://www.daycounter.com/Calculators/Switching-Converter-Calculator2.phtml) reports ≈400 µH, so this seems to be not too far off). The final inductor will need a inductance between 0.4 and 1.0 mH.
 
 It also shows that low input voltages limit the available output power. So while it may be possible to work with low input voltages of about 20 V it may lead to losses inside the inverter that completely consume that low energy from the source. We should aim for at least 80 V input voltage for usable AC output.
 
@@ -390,7 +390,7 @@ Because there is only the ohmic resistance effective Ohms Law applies:
 P = U²/R
 
 Since the resistance does not change the relative power can the be calculated by
-dP = (dU)² and therefore dP = (75 %)² = 56.25 %.
+dP = (dU)² and therefore dP = (75%)² = 56.25%.
 
 So when each relay needs 400 mW to close it then needs only 225 mW to stay closed. For all relays we need 900 mW permanently.
 
