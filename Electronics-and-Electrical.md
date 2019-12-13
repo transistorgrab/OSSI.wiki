@@ -249,6 +249,8 @@ With 15 windings primary this results in 12.5=13 windings secondary. The resulti
 
 The required wire for the turns needs a minimum diameter of 0.5 mm (AWG24) for low enough losses and low temperature rise. However, datasheets show that at least AWG21 (∅ 0.72 mm) is required for 1.2 A to stay within the recommended current rating of the wire for transformers.
 
+However, the high switching frequency of 250&#8239;kHz causes a skin effect in the wire(see [Wire Sizes @ Powerstream.com](https://www.powerstream.com/Wire_Size.htm)). Therefore, we must use multiple strands of AWG30 wire to use the whole copper cross section. AWG30 provides 0.0507&#8239;mm² cross section. AWG21 provides 0.412&#8239;mm².
+
 The wires need a double insulation to prevent short between primary and secondary windings. Especially at high input voltages this could lead to destruction and possible harm to the operator.
 
 For small board space a vertical transformer body will be used.
@@ -302,8 +304,8 @@ The transformer body is the same as for the Rail Voltage Supply. Therefore we ca
 
 The primary inductance was simulated with 600&#8239;µH. The E25 core with 0.1&#8239;mm air gap has an AL value of 489.
 
-With the formula N=sqrt((L×10<sup>9</sup>)/AL) we get _N_=sqrt((600&#8239;µH×10<sup>9</sup>)/489&#8239;H)=_35_.
-We need a winding ratio of 2.5 to get a high enough output voltage. This gives us 35×2.5=87.5≈_88_ windings. With 2&#8239;W maximum output power at 15&#8239;V the required output current is about 2&#8239;W/15&#8239;V≈_133&#8239;mA_ we can go with a wire width of 0.32&#8239;mm (AWG28) (0.08&#8239;mm²). This requires 88×0.1&#8239;mm²=8.8&#8239;mm² core opening. The E25 provides a 62&#8239;mm² window for windings. Two secondary windings need about 18&#8239;mm².
+With the formula N=sqrt((L×10<sup>9</sup>)÷AL) we get _N_=sqrt((600&#8239;µH×10<sup>9</sup>)÷489&#8239;H)=_35_.
+We need a winding ratio of 2.5 to get a high enough output voltage. This gives us 35×2.5=87.5≈_88_ windings. With 2&#8239;W maximum output power at 15&#8239;V the required output current is about 2&#8239;W÷15&#8239;V≈ _133&#8239;mA_ we can go with a wire width of 0.32&#8239;mm (AWG28) (0.08&#8239;mm²). This requires 88×0.1&#8239;mm²=8.8&#8239;mm² core opening. The E25 provides a 62&#8239;mm² window for windings. Two secondary windings need about 18&#8239;mm².
 
 The primary which requires a higher current rating needs 2 parallel strands of 0.40&#8239;mm(AWG26) (due to the switching frequency of 100 kHz). This gives us 2×(0.128&#8239;mm²×35)≈_9&#8239;mm²_ of needed space for the windings.
 
@@ -311,8 +313,9 @@ Does this all fit onto the chosen E25 core? 62&#8239;mm²−9&#8239;mm²−18&#8
 
 If we go with the same transformer but without air gap – since we can make sure we don't provide any DC across the primary coil – the required windings are much lower. For a N87 core due to 100 kHz switching frequency:
 
-For the primary coil: _Np_=sqrt((600&#8239;µH×10<sup>9</sup>)/1850&#8239;H)=_18_
+For the primary coil: _Np_=sqrt((600&#8239;µH×10<sup>9</sup>)÷1850&#8239;H)=_18_
 For the secondary coils: _Ns_=2.5×Np=2.5×18=_45_
+$x = a_0 + \frac{1}{a_1 + \frac{1}{a_2 + \frac{1}{a_3 + a_4}}}$
 
 Therefore we need even less space for the windings, E25 core is the transformer we use.
 
