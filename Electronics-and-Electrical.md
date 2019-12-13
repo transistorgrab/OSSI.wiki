@@ -313,10 +313,9 @@ Does this all fit onto the chosen E25 core? 62&#8239;mm²−9&#8239;mm²−18&#8
 
 If we go with the same transformer but without air gap – since we can make sure we don't provide any DC across the primary coil – the required windings are much lower. For a N87 core due to 100 kHz switching frequency:
 
-For the primary coil: _Np_=sqrt((600&#8239;µH×10<sup>9</sup>)÷1850&#8239;H)=_18_
-For the secondary coils: _Ns_=2.5×Np=2.5×18=_45_
+For the primary coil: _Np_ = √((600&#8239;µH × 10<sup>9</sup>) ÷ 1850&#8239;H) = _18_
 
-$x = a_0 + \frac{1}{a_1 + \frac{1}{a_2 + \frac{1}{a_3 + a_4}}}$
+For the secondary coils: _Ns_ = 2.5 × Np = 2.5 × 18 = _45_
 
 Therefore we need even less space for the windings, E25 core is the transformer we use.
 
