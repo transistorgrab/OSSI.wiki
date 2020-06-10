@@ -21,14 +21,15 @@ OSSI-1003    | The hardware / electronics / electrical components will be licens
 OSSI-1004 | Documentation or art material will be licensed under "[CC BY SA](https://creativecommons.org/licenses/by-sa/3.0/legalcode)" |
 OSSI-1005 | **During the design process there must be a strong regard towards patents. if there are patented approaches for some design goal it must be done in a way that is not covered by the respective patent. If this is not regarded it would prevent the manufacturing and sale of the design.** |
  | |
-**OSSI-2000** | **Photovoltaic Requirements** |
+**OSSI-2000** | **Photovoltaic/DC Requirements** |
 OSSI-2001    | The inverter should provide only one DC input. |
 OSSI-2002    | The inverter should run with small solar panels starting with 100 W output power |
 OSSI-2003    | The inverter should be able to accept up to 600 V input voltage (market standard) |
 OSSI-2004    | The inverter may incorporate a DC switch |
 OSSI-2005    | The inverter should be connected to the DC source(s) using standard connectors. |
 OSSI-2006    | The maximum allowed DC input current may not exceed 10 A. (There are currently no PV modules that can deliver such a high current.) |
-OSSI-3006    | The inverter should always be able to drive the solar generator in the maximum power point (MPP). |
+OSSI-2007    | The inverter should always be able to drive the solar generator in the maximum power point (MPP). |
+OSSI-2008    | The inverter must have an option to set an undervoltage lockout. (If operating as battery inverter it must be ensured that the battery is not exhausted.)|
  | |
 **OSSI-3000** | **AC Requirements** |
 OSSI-3001    | The inverter should provide up to 2.1 kW of output power (AC) |
