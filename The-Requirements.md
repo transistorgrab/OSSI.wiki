@@ -43,7 +43,7 @@ OSSI-3008    | The maximum output AC current may not exceed 10 ampere RMS. |
  | |
 **OSSI-4000** | **User Interface Requirements** |
 OSSI-4001    | There must be a green light that indicates operation of the inverter. |
-OSSI-4002    | There must be a red light that indicates a error state of the inverter. |
+OSSI-4002    | There must be a red light that indicates an error state of the inverter. |
 OSSI-4003    | There may be an additional display/light that gives further information. |
 OSSI-4004    | There may be an additional external communication interface for further interaction with the inverter (e.g. Ethernet, WLAN, serial, USB…) |
 OSSI-4005    | There must be an interface for configuring the operation mode of the inverter (e.g. 50/60 Hz, AC voltage…) |
