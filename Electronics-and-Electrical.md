@@ -443,6 +443,12 @@ The IGBT will have a voltage rating of 600 V and a minimum current rating of 1
 
 The supply for the high-side switches can be realized with bootstrapping or it can be done with an isolated power supply. It needs to be evaluated which is the best suited approach for this design.
 
+### Inverter Bridge IGBT selection
+
+Some components that are available in single quantities that seem to fit to the requirements at Digikey below 2€/each:
+* [STGF10M65DF2](https://www.digikey.de/en/products/detail/stmicroelectronics/STGF10M65DF2/7313439)
+* [AOTF10B65M1](https://www.digikey.de/en/products/detail/alpha-omega-semiconductor-inc/AOTF10B65M1/5323056)
+
 
 ## AC Relays
 
