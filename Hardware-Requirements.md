@@ -33,5 +33,5 @@ HARD-3005    | If there is a communication interface the spacing between nets of
 HARD-4001    | The connection to the grid must be done with two separate relays which are controlled by two separate outputs from the controller. <br />**Rationale:** If the contacts of one relay are stuck the connection to the grid can still be opened. The same is true if one output of the controller may fail to "always on".| |
  | | |
 
-[1]: https://sourceforge.net/projects/os-si/files/Documentation/
-[2]: https://sourceforge.net/p/os-si/wiki/The%20Requirements/
+[1]: https://github.com/transistorgrab/OSSI/tree/master/documentation/images
+[2]: https://github.com/transistorgrab/OSSI/wiki/The-Requirements
