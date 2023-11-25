@@ -6,6 +6,10 @@ For a first implementation it may be useful to focus on a "micro inverter", mean
 Even for this smaller device all the necessary building blocks for a bigger device are needed. 
 So in a further development step "only" the power electronics and control software parameters need to be modified. 
 
+During the "Covid years" the supply situation for controllers got pretty bad.
+Therefore, the decision was made to place the inverter controller on it's own PCB named OSSI-CM1 ([[Control Module 1]]). This opens the possibility to switch controllers but keep the general layout untouched.
+For the description of the control module head over to section [[Control Module 1]].
+
 Table of contents:
 
 [TOC]
