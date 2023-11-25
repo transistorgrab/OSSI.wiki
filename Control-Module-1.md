@@ -4,6 +4,15 @@ It's a small, single-sided PCB (≈49.5 mm × 55 mm) containing the main con
 
 The module has 41 pins in a standard 2.54 mm (0.1 inch) pattern.
 
+Requirements for the control module:
+* 8 analog inputs
+* 2 reference voltage outputs (V<sub>ref</sub>, $\frac{1}{2}$ V<sub>ref</sub>): for single ended measurements and for AC measurements that require an offset
+* filtered 3.3 V output for analog circuits
+* 7 PWM outputs
+* 2 digital outputs for LED control
+* UART Tx and Rx
+* I²C data and clock
+
 Pin Table:
 
 | Pin Number | Pin Name | Electrical Property | Description |
