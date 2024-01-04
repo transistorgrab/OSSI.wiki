@@ -13,7 +13,7 @@ Requirements for the control module:
 * UART Tx and Rx
 * I²C data and clock
 
-Pin Table:
+## Module Pin Table
 
 | Pin Number | Pin Name | Electrical Property | Description |
 |:---:|----|-----|----|
@@ -58,3 +58,72 @@ Pin Table:
  |39 |GND             |Power input   | Digital ground. This is provided from the power supply of the main PCB.|
  |40 |Grid_Relay_Ctrl |Output        | Digital output. Switches the grid-side grid relay. 3.3 V, 4 mA max!|
  |41 |GND             |Power output  | Digital ground. This is provided from the power supply of the main PCB.|
+
+## Controller Pin Assignment
+
+|Pin|Signal/Description|
+|:----:|----|
+|1	| ❌ not connected |
+|2	| ❌ not connected |
+|3	| +3V3 supply voltage |
+|4	| ⟂ Ground |
+|5	| Analog input: DC link voltage |
+|6	| ❌ not connected |
+|7	| ⏚ Analog input: AC current |
+|8	| ⏚ Analog input: AC relay voltage |
+|9	| ⏚ Analog input: DC input voltage |
+|10	| ❌ not connected |
+|11	| Analog input: DC current |
+|12	| ❌ not connected |
+|13	| +3V3 analog supply voltage |
+|14	| +2V5 reference voltage input |
+|15	| Analog ground |
+|16	| Analog ground |
+|17	| Voltage reference ouput (optional) |
+|18	| Analog input: AC inverter voltage |
+|19	| ❌ not connected |
+|20	| ❌ not connected |
+|21	| ❌ not connected |
+|22	| JTAG clock / serial programming interface SWDIO |
+|23	| JTAG TDI / serial programming interface SWCLK |
+|24	| JTAG TDO / serial programming interface Trace |
+|25	| JTAG TMS |
+|26	| Pullup to +3V3 (reserve) |
+|27	| ❌ not connected |
+|28	| ❌ not connected |
+|29	| ❌ not connected |
+|30	| +3V3 supply voltage |
+|31	| ⟂ Ground |
+|32	| 10 Mhz Oscillator input |
+|33	| 10 Mhz Oscillator ouput |
+|34	| Reset input |
+|35	| UART RX for connection to communication module |
+|36	| UART TX for connection to communication module |
+|37	| ❌ not connected |
+|38	| ❌ not connected |
+|39	| PWM for highside supply for inverter bridge |
+|40	| ❌ not connected |
+|41	| Boost converter control (PWM) |
+|42	| Relay voltage control (PWM) |
+|43	| ❌ not connected |
+|44	| Inverter control T1 (PWM) |
+|45	| Inverter control T2 (PWM) |
+|46	| Inverter control T3 (PWM) |
+|47	| ⟂ Ground |
+|48	| +3V3 supply voltage |
+|49	| Inverter control T4 (PWM) |
+|50	| ❌ not connected |
+|51	| I²C clock (temperature sensor reading) |
+|52	| I²C data  (temperature sensor reading) |
+|53	| LED control (red) |
+|54	| LED control (green) |
+|55	| Inverter relay control |
+|56	| Grid relay control |
+|57	| Status LED 1 |
+|58	| Status LED 2 |
+|59	| ❌ not connected |
+|60	| ❌ not connected |
+|61	| ❌ not connected |
+|62	| Analog input: AC grid voltage |
+|63	| Analog input: Relay control voltage |
+|64	| ❌ not connected |
