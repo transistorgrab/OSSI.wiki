@@ -1,6 +1,6 @@
 This section describes the Control Module 1.
 
-It's a small, single-sided PCB (≈49.5 mm × 55 mm) containing the main controller of the inverter, a reference voltage source and a temperature sensor.
+It's a small, two-layer, single-sided PCB (≈49.5 mm × 55 mm) containing the main controller of the inverter, a reference voltage source and a temperature sensor.
 
 The module has 41 pins in a standard 2.54 mm (0.1 inch) pattern.
 
