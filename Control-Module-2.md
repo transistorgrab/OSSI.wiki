@@ -13,7 +13,7 @@ Requirements for the control module:
 * UART Tx and Rx
 * I²C data and clock
 
-Pin Table:
+## Module Pin Table
 
 | Pin Number | Pin Name | Electrical Property | Description |
 |:---:|----|-----|----|
@@ -59,7 +59,7 @@ Pin Table:
  |40 |Grid_Relay_Ctrl |Output        | Digital output. Switches the grid-side grid relay. 3.3 V, 4 mA max!|
  |41 |GND             |Power output  | Digital ground. This is provided from the power supply of the main PCB.|
 
-Pin Assignment on the controller itself:
+## Controller Pin Assignment
 
  |Pin|Signal/Description|
 |:---:|----|
