@@ -1,4 +1,4 @@
-This section describes the Control Module 1.
+This section describes the Control Module 1, based on the KV30F ARM® Cortex-M4® microcontroller by NXP.
 
 It's a small, two-layer, single-sided PCB (≈49.5 mm × 55 mm) containing the main controller of the inverter, a reference voltage source and a temperature sensor.
 
